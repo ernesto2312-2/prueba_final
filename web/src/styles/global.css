@@ -1,0 +1,79 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1b2a20;
+  background: #f4f7f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+  background: #2e7d32;
+  color: #fff;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.app__header p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.app__mark {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: #f9a825;
+  color: #1b2a20;
+  font-weight: 700;
+}
+
+.app__main {
+  flex: 1;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.panel {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #fff;
+  border: 1px solid #dbe5d8;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(46, 125, 50, 0.08);
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: #2e7d32;
+}
+
+.panel p {
+  line-height: 1.6;
+  margin-bottom: 0;
+}

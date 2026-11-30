@@ -1,0 +1,33 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.iml
+
+# Dependencias y artefactos de compilación
+node_modules/
+dist/
+build/
+.dart_tool/
+.packages
+*.log
+
+# Comprimidos y secretos
+*.zip
+*.rar
+*.7z
+.env
+.env.*
+*.pem
+*.key
+
+# El ejecutable de PocketBase se descarga, no se versiona.
+# pb_data/ SÍ se versiona porque contiene los datos de prueba exigidos.
+backend/pocketbase.exe
+backend/pb_data/*.log
+backend/pb_data/*.db-shm
+backend/pb_data/*.db-wal
+backend/pb_data/types.d.ts
+backend/pb_data/.notify
