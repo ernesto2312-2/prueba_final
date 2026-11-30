@@ -42,7 +42,9 @@ en `docs/arquitectura.md`.
 | npm | 11.19.0 |
 | Flutter | 3.47.2 (stable) |
 | Dart | 3.13.2 (stable) |
-| React / Vite | ver `web/package.json` (se fijan tras la instalación) |
+| React / React DOM | 19.3.1 |
+| Vite / plugin-react | 8.4.0 / 6.3.0 |
+| oxlint | 1.96.0 |
 
 No se actualizan dependencias de forma arbitraria durante el desarrollo.
 
