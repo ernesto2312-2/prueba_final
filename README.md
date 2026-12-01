@@ -12,12 +12,13 @@ original del profesor).
 
 ## Estado actual
 
-**ETAPA 3 — Datos de prueba y pruebas del backend.** Las migraciones cargan
-un escenario reproducible con 12 lotes, FEFO, vencidos, despachos parciales y
-cuentas; la suite `node --test backend/tests` pasa 10/10, incluida la
-concurrencia. El panel y la aplicación móvil se desarrollan en las etapas 4
-y 5. Por instrucción del usuario se avanza entre etapas sin esperar
-autorización intermedia.
+**ETAPA 4 — Panel web.** El panel React cubre dashboard, productores,
+productos, puntos de venta, lotes con fotografías y transiciones,
+inventario FEFO, despachos, pagos e historiales. Compila con Vite y usa
+suscripciones en tiempo real con cancelación al desmontar. Las etapas 5 a 7
+(aplicación Flutter, pruebas E2E y cierre documental) están pendientes. Por
+instrucción del usuario se avanza entre etapas sin esperar autorización
+intermedia.
 
 ## Estructura
 
@@ -46,6 +47,9 @@ en `docs/arquitectura.md`.
 | Dart | 3.13.2 (stable) |
 | React / React DOM | 19.3.1 |
 | Vite / plugin-react | 8.4.0 / 6.3.0 |
+| PocketBase JS SDK | 0.29.0 |
+| React Router | 7.18.7 |
+| Lucide React | 1.85.0 |
 | oxlint | 1.96.0 |
 
 No se actualizan dependencias de forma arbitraria durante el desarrollo.
@@ -74,5 +78,8 @@ roles exigiría cambiar el alcance acordado.
 
 ## Pruebas y avance
 
-Cada etapa termina con pruebas, revisión de cambios y un informe. No se
-avanza a la siguiente sin autorización.
+Cada etapa termina con pruebas y revisión de cambios. El backend se prueba
+con `node --test backend/tests/backend.test.js` (10/10, incluida
+concurrencia). El panel se comprueba con `cmd /c npm run lint` y
+`cmd /c npm run build` desde `web/`. El avance entre etapas se realiza sin
+pausas de autorización, según lo indicado por el usuario.

@@ -20,6 +20,7 @@ build/
 *.7z
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 
