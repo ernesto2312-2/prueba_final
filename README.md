@@ -12,10 +12,11 @@ original del profesor).
 
 ## Estado actual
 
-**ETAPA 1 — Inspección y preparación del repositorio.** El proyecto está en
-fase de infraestructura: las tres piezas tienen su estructura base y se
-documentan las decisiones. Las funcionalidades de negocio se incorporan en
-las etapas siguientes, previa autorización.
+**ETAPA 2 — Backend y modelo de datos.** PocketBase ya contiene las siete
+colecciones, migraciones, hooks y reglas de negocio validadas mediante
+peticiones directas a la API. El panel y la aplicación móvil se desarrollan
+en las etapas 4 y 5. Por instrucción del usuario se avanza entre etapas sin
+esperar autorización intermedia.
 
 ## Estructura
 

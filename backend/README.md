@@ -6,11 +6,12 @@ Servidor central de AgroAcopio. Versión fijada: **PocketBase 0.41.1**.
 
 | Ruta | Contenido |
 | --- | --- |
-| `pb_hooks/` | Hooks de JavaScript: reglas de negocio, códigos, eventos, cálculos. |
-| `pb_migrations/` | Migraciones reproducibles de colecciones e índices. |
-| `pb_data/` | SQLite y datos de prueba. Se versiona (requisito del enunciado). |
-| `tests/` | Pruebas de validaciones, transiciones, FEFO, pagos y concurrencia. |
-| `scripts/` | Puesta en marcha y carga reproducible de datos de prueba. |
+| `pb_hooks/` | Hooks y rutas: reglas, códigos, eventos, cálculos, transiciones, despachos y pagos. |
+| `pb_hooks/lib/agro.js` | Funciones compartidas; se cargan con `require` dentro de cada handler. |
+| `pb_migrations/` | Migraciones reproducibles de colecciones, índices y datos de prueba. |
+| `pb_data/` | SQLite de PocketBase. Se versiona con los datos de prueba iniciales. |
+| `tests/` | Pruebas automatizadas de reglas, FEFO, pagos y concurrencia. |
+| `scripts/` | Puesta en marcha y pruebas. |
 
 ## Ejecución local
 
@@ -23,12 +24,57 @@ Servidor central de AgroAcopio. Versión fijada: **PocketBase 0.41.1**.
    - Unix: `sh backend/scripts/serve.sh`
 
 El servidor escucha en `http://127.0.0.1:8090`. El panel de administración
-está en `http://127.0.0.1:8090/_/`. En la primera ejecución se crea allí la
-cuenta de administrador local del propio PocketBase; esa cuenta es solo para
-administrar el servidor y **no** es un sistema de autenticación de la
-aplicación AgroAcopio, que no tiene usuarios ni inicio de sesión.
+está en `http://127.0.0.1:8090/_/`. Esa cuenta es solo administrativa del
+servidor y **no** es un sistema de autenticación de la aplicación
+AgroAcopio, que no tiene usuarios ni inicio de sesión.
 
-## Estado de la implementación
+Las migraciones se aplican automáticamente al arrancar. Para aplicarlas sin
+levantar el servidor:
 
-En la ETAPA 1 solo se prepara la ejecución local. Las colecciones, hooks,
-migraciones y datos de prueba se incorporan en las etapas 2 y 3.
+```sh
+pocketbase migrate up --dir=backend/pb_data --migrationsDir=backend/pb_migrations
+```
+
+## API de negocio
+
+Operaciones estándar de PocketBase:
+
+| Método | Ruta | Uso |
+| --- | --- | --- |
+| GET | `/api/collections/{coleccion}/records` | Listado (público) |
+| GET | `/api/collections/{coleccion}/records/{id}` | Detalle |
+| POST | `/api/collections/productores/records` | Registrar productor |
+| POST | `/api/collections/productos/records` | Registrar producto |
+| POST | `/api/collections/puntos_venta/records` | Registrar punto de venta |
+| POST | `/api/collections/lotes/records` | Anunciar lote (nace `anunciado`) |
+| PATCH | `/api/collections/{coleccion}/records/{id}` | Editar datos permitidos |
+
+Rutas personalizadas (todas atómicas, crean eventos cuando corresponde):
+
+| Método | Ruta | Cuerpo |
+| --- | --- | --- |
+| POST | `/api/agro/lotes/{id}/recepcion` | `{ peso_bruto, peso_recipiente, origen? }` |
+| POST | `/api/agro/lotes/{id}/control` | `{ origen? }` |
+| POST | `/api/agro/lotes/{id}/aceptar` | `{ calidad: "A"\|"B"\|"C", origen? }` |
+| POST | `/api/agro/lotes/{id}/rechazar` | `{ motivo, origen? }` |
+| POST | `/api/agro/lotes/{id}/cancelar` | `{ motivo?, origen? }` |
+| POST | `/api/agro/despachos` | `{ lote, punto_venta, cantidad }` |
+| POST | `/api/agro/pagos` | `{ productor, monto, referencia? }` |
+
+Las respuestas de lotes incluyen los campos calculados `peso_neto`,
+`factor_calidad`, `valor_lote`, `vencimiento`, `existencia` y `vencido`.
+Las respuestas de productores incluyen `total_acreditado`, `total_pagado` y
+`saldo_pendiente`; las de productos incluyen `existencia_total` y
+`factores_calidad`.
+
+## Pruebas
+
+Con el servidor en marcha:
+
+```sh
+node --test backend/tests
+```
+
+Los scripts crean sus propios registros de prueba y no dependen del orden
+de ejecución. La verificación manual de concurrencia está documentada en
+`backend/tests/README.md`.
