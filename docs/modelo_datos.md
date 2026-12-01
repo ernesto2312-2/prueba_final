@@ -20,6 +20,9 @@ según el enunciado).
 - No se almacenan `peso_neto`, `valor_lote`, `vencimiento`, existencias ni
   saldos: se calculan en el servidor y se exponen como campos temporales
   mediante `onRecordEnrich` (también en tiempo real).
+- Todas las colecciones incluyen los campos de sistema `created` y
+  `updated` (tipo `autodate`) para trazabilidad; se exponen en la API y no
+  forman parte de las reglas de negocio.
 
 ## Colecciones
 

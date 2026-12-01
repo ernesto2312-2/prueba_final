@@ -44,7 +44,9 @@ onRecordCreateRequest((e) => {
 // las transiciones posteriores usan sus propias rutas.
 onRecordAfterCreateSuccess((e) => {
   const u = require(__hooks + "/lib/agro.js")
-  u.crearEvento(e.app, e.record.id, "anunciado", "Lote anunciado", "panel")
+  if (!u.existeEvento(e.app, e.record.id, "anunciado")) {
+    u.crearEvento(e.app, e.record.id, "anunciado", "Lote anunciado", "panel")
+  }
   e.next()
 }, "lotes")
 

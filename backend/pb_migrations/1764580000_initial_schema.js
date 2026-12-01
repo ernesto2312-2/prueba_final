@@ -5,6 +5,11 @@
 // aquí definidas bloquean la escritura directa de los registros que solo
 // puede generar el servidor (eventos, despachos y pagos).
 
+const camposSistema = [
+  { name: "created", type: "autodate", onCreate: true, onUpdate: false, system: true },
+  { name: "updated", type: "autodate", onCreate: true, onUpdate: true, system: true },
+]
+
 migrate((app) => {
   const settings = app.settings()
   settings.meta.appName = "AgroAcopio"
@@ -23,6 +28,7 @@ migrate((app) => {
       { name: "nombre", type: "text", required: true, max: 120 },
       { name: "telefono", type: "text", required: true, max: 8 },
       { name: "direccion", type: "text", required: false, max: 240 },
+      ...camposSistema,
     ],
     indexes: [
       "CREATE UNIQUE INDEX idx_productores_codigo ON productores (codigo)",
@@ -43,6 +49,7 @@ migrate((app) => {
       { name: "nombre", type: "text", required: true, max: 120 },
       { name: "precio_actual", type: "number", required: true, min: 0 },
       { name: "vida_util_dias", type: "number", required: true, min: 1 },
+      ...camposSistema,
     ],
     indexes: [
       "CREATE UNIQUE INDEX idx_productos_nombre ON productos (nombre)",
@@ -61,6 +68,7 @@ migrate((app) => {
     fields: [
       { name: "nombre", type: "text", required: true, max: 120 },
       { name: "direccion", type: "text", required: false, max: 240 },
+      ...camposSistema,
     ],
     indexes: [
       "CREATE INDEX idx_puntos_venta_nombre ON puntos_venta (nombre)",
@@ -127,6 +135,7 @@ migrate((app) => {
         maxSize: 5 * 1024 * 1024,
         mimeTypes: ["image/jpeg", "image/png", "image/webp"],
       },
+      ...camposSistema,
     ],
     indexes: [
       "CREATE UNIQUE INDEX idx_lotes_codigo ON lotes (codigo)",
@@ -160,6 +169,7 @@ migrate((app) => {
       { name: "fecha", type: "date", required: true },
       { name: "detalle", type: "text", required: false, max: 500 },
       { name: "origen", type: "text", required: false, max: 20 },
+      ...camposSistema,
     ],
     indexes: [
       "CREATE INDEX idx_eventos_lote ON eventos_lote (lote)",
@@ -195,6 +205,7 @@ migrate((app) => {
       },
       { name: "cantidad", type: "number", required: true, min: 0 },
       { name: "fecha", type: "date", required: true },
+      ...camposSistema,
     ],
     indexes: [
       "CREATE INDEX idx_despachos_lote ON despachos (lote)",
@@ -223,6 +234,7 @@ migrate((app) => {
       { name: "monto", type: "number", required: true, min: 0 },
       { name: "fecha", type: "date", required: true },
       { name: "referencia", type: "text", required: false, max: 120 },
+      ...camposSistema,
     ],
     indexes: [
       "CREATE INDEX idx_pagos_productor ON pagos (productor)",

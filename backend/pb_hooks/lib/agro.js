@@ -170,6 +170,15 @@ function fechaNoPasada(valor, campo) {
   return fecha
 }
 
+function existeEvento(app, loteId, estado) {
+  var resultado = new DynamicModel({ total: 0 })
+  app.db()
+    .newQuery("SELECT COUNT(*) AS total FROM eventos_lote WHERE lote = {:lote} AND estado = {:estado}")
+    .bind({ lote: loteId, estado: estado })
+    .one(resultado)
+  return parseInt(resultado.total || 0, 10) > 0
+}
+
 function crearEvento(app, loteId, estado, detalle, origen) {
   var coleccion = app.findCollectionByNameOrId("eventos_lote")
   var evento = new Record(coleccion)
@@ -232,6 +241,7 @@ module.exports = {
   validarTelefono: validarTelefono,
   numeroPositivo: numeroPositivo,
   fechaNoPasada: fechaNoPasada,
+  existeEvento: existeEvento,
   crearEvento: crearEvento,
   obtenerLote: obtenerLote,
   verificarEstado: verificarEstado,

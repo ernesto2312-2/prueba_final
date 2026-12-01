@@ -5,16 +5,16 @@ Ejecutado desde la raíz del repositorio con PocketBase 0.41.1 en
 
 ```text
 ▶ reglas del backend contra la API directa
-  ✔ códigos generados y teléfono validado por el servidor (69.0893ms)
-  ✔ el lote nace anunciado y no acepta datos cerrados del cliente (272.2397ms)
-  ✔ no se pueden saltar estados (14.9437ms)
-  ✔ transiciones, pesaje y eventos coherentes (125.4066ms)
-  ✔ el precio congelado no cambia con el catálogo (21.7403ms)
-  ✔ FEFO y lotes vencidos se rechazan en el servidor (92.2099ms)
-  ✔ despachos parciales y concurrencia sin sobreconsumo (45.1545ms)
-  ✔ pagos parciales, saldo cero, sobrepago y concurrencia (89.9561ms)
-  ✔ historial y registros íntegros tras operaciones (27.1566ms)
-✔ reglas del backend contra la API directa (846.139ms)
+  ✔ códigos generados y teléfono validado por el servidor (41.1344ms)
+  ✔ el lote nace anunciado y no acepta datos cerrados del cliente (60.7142ms)
+  ✔ no se pueden saltar estados (5.5265ms)
+  ✔ transiciones, pesaje y eventos coherentes (52.9452ms)
+  ✔ el precio congelado no cambia con el catálogo (33.0988ms)
+  ✔ FEFO y lotes vencidos se rechazan en el servidor (93.8139ms)
+  ✔ despachos parciales y concurrencia sin sobreconsumo (27.8622ms)
+  ✔ pagos parciales, saldo cero, sobrepago y concurrencia (92.6477ms)
+  ✔ historial y registros íntegros tras operaciones (44.7145ms)
+✔ reglas del backend contra la API directa (480.7974ms)
 ℹ tests 10
 ℹ pass 10
 ℹ fail 0

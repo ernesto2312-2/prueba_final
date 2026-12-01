@@ -56,6 +56,17 @@ migrate((app) => {
       .one(conteo)
     if (conteo.total == 0) {
       evento(loteId, estado, offset, detalle)
+    } else {
+      // Si el hook ya creó el evento al guardar el lote, reajustamos su
+      // fecha para que el historial sembrado conserve el orden cronológico.
+      var referencia = new DynamicModel({ id: "" })
+      app.db()
+        .newQuery("SELECT id FROM eventos_lote WHERE lote = {:lote} AND estado = {:estado} LIMIT 1")
+        .bind({ lote: loteId, estado: estado })
+        .one(referencia)
+      var existente = app.findRecordById("eventos_lote", referencia.id)
+      existente.set("fecha", instante(offset))
+      app.save(existente)
     }
   }
 
@@ -186,6 +197,15 @@ migrate((app) => {
 
   // 12. Aceptado ya vencido (Café con recepción de hace 35 días).
   lotes.push(crear("lotes", baseLote(12, productores[1].id, productos[3].id, "aceptado", 82, 2, dia(-35), "B")))
+
+  // Fecha de creación anterior al primer evento sembrado, para que el
+  // detalle del lote y su historial sean coherentes. El campo autodate
+  // "created" no se puede reescribir con Record.set, así que se ajusta
+  // directamente en la tabla.
+  app.db()
+    .newQuery("UPDATE lotes SET created = {:fecha}")
+    .bind({ fecha: instante(-6).replace("T", " ") })
+    .execute()
 
   var historial = [
     [0, ["anunciado"]],
