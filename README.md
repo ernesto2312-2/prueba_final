@@ -12,11 +12,12 @@ original del profesor).
 
 ## Estado actual
 
-**ETAPA 2 — Backend y modelo de datos.** PocketBase ya contiene las siete
-colecciones, migraciones, hooks y reglas de negocio validadas mediante
-peticiones directas a la API. El panel y la aplicación móvil se desarrollan
-en las etapas 4 y 5. Por instrucción del usuario se avanza entre etapas sin
-esperar autorización intermedia.
+**ETAPA 3 — Datos de prueba y pruebas del backend.** Las migraciones cargan
+un escenario reproducible con 12 lotes, FEFO, vencidos, despachos parciales y
+cuentas; la suite `node --test backend/tests` pasa 10/10, incluida la
+concurrencia. El panel y la aplicación móvil se desarrollan en las etapas 4
+y 5. Por instrucción del usuario se avanza entre etapas sin esperar
+autorización intermedia.
 
 ## Estructura
 

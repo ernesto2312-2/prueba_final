@@ -39,6 +39,15 @@ onRecordCreateRequest((e) => {
   e.next()
 }, "lotes")
 
+// El alta de un lote también deja constancia en el historial. Se usa el hook
+// de modelo (después de guardar) para que el evento apunte a un id válido;
+// las transiciones posteriores usan sus propias rutas.
+onRecordAfterCreateSuccess((e) => {
+  const u = require(__hooks + "/lib/agro.js")
+  u.crearEvento(e.app, e.record.id, "anunciado", "Lote anunciado", "panel")
+  e.next()
+}, "lotes")
+
 // Campos derivados: se exponen en la respuesta pero no se almacenan.
 onRecordEnrich((e) => {
   const u = require(__hooks + "/lib/agro.js")

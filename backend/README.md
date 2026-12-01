@@ -76,5 +76,6 @@ node --test backend/tests
 ```
 
 Los scripts crean sus propios registros de prueba y no dependen del orden
-de ejecución. La verificación manual de concurrencia está documentada en
-`backend/tests/README.md`.
+de ejecución. La verificación de concurrencia y el resultado de la última
+ejecución están documentados en `backend/tests/README.md` y
+`backend/tests/evidencia.md`.
