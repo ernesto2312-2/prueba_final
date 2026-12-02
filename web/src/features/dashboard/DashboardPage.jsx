@@ -46,10 +46,10 @@ export default function DashboardPage() {
           <h3>Lotes por estado</h3>
           <div className="barras">
             {datos.porEstado.map(({ estado, total }) => (
-              <div className="barra" key={estado}>
+              <div className="barra-fila" key={estado}>
                 <span>{estado.replace('_', ' ')}</span>
-                <div className="barra__pista">
-                  <div className="barra__relleno" style={{ width: `${Math.min(100, total * 12)}%` }} />
+                <div className="barra-fila__pista">
+                  <div className="barra-fila__relleno" style={{ width: `${Math.min(100, total * 12)}%` }} />
                 </div>
                 <strong>{total}</strong>
               </div>

@@ -104,9 +104,9 @@ p { line-height: 1.55; }
 
 .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
 .barras { display: flex; flex-direction: column; gap: .55rem; }
-.barra { display: grid; grid-template-columns: 7rem 1fr 2rem; align-items: center; gap: .6rem; font-size: .84rem; }
-.barra__pista { background: #eef3ed; border-radius: 1rem; height: .55rem; overflow: hidden; }
-.barra__relleno { height: 100%; background: linear-gradient(90deg, #4c9f52, #8fd294); }
+.barra-fila { display: grid; grid-template-columns: 7rem 1fr 2rem; align-items: center; gap: .6rem; font-size: .84rem; }
+.barra-fila__pista { background: #eef3ed; border-radius: 1rem; height: .55rem; overflow: hidden; }
+.barra-fila__relleno { height: 100%; background: linear-gradient(90deg, #4c9f52, #8fd294); }
 .lista-sencilla { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
 .lista-sencilla li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--borde); padding-bottom: .4rem; }
 
