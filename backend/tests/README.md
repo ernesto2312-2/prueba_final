@@ -11,10 +11,10 @@
 2. En otra terminal:
 
    ```sh
-   node --test backend/tests/backend.test.js
+   node --test backend/tests/*.test.js
    ```
 
-También funciona con `PB_URL=http://host:puerto node --test backend/tests`.
+También funciona con `PB_URL=http://host:puerto node --test backend/tests/*.test.js`.
 
 ## Qué cubren
 
@@ -36,6 +36,14 @@ Los tests crean sus propios productores, productos y lotes, por lo que no
 dependen del orden de ejecución. Para dejar `pb_data/` en su estado inicial,
 basta con borrar `data.db` y `auxiliary.db` y volver a arrancar: las dos
 migraciones (esquema y datos de prueba) se aplican de nuevo.
+
+## Integración (etapa 6)
+
+- `e2e.test.js`: recorre el flujo productor → panel → inventario → pagos
+  contra la API real, con subida de tres fotografías, rechazo de la cuarta,
+  cancelación, aceptación con precio congelado, FEFO y pagos parciales.
+- `realtime.test.js`: se suscribe por SSE a `lotes` y `eventos_lote` y
+  comprueba que la creación y la cancelación de un lote llegan sin recargar.
 
 ## Evidencia de concurrencia
 

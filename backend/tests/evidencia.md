@@ -44,3 +44,17 @@ final 380 antes del pago final que lo deja en cero.
 - Elena (PROD-00005) con saldo cero; Ana (PROD-00001) y Beto (PROD-00002) con
   saldo pendiente.
 - 40 eventos coherentes con el estado actual de los 12 lotes.
+
+## Integración y tiempo real (etapa 6)
+
+Ejecutado con `node --test backend/tests/*.test.js` sobre una base recién
+creada por las migraciones (Node 22, PocketBase 0.40.5 en Linux; el resto de
+la evidencia de este archivo es de PocketBase 0.41.1 en Windows).
+
+```text
+✔ recorrido completo productor, panel, inventario y pagos (8 subpruebas)
+✔ los cambios de un lote llegan por suscripción sin recargar
+ℹ tests 19
+ℹ pass 19
+ℹ fail 0
+```

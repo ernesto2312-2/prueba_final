@@ -12,13 +12,24 @@ original del profesor).
 
 ## Estado actual
 
-**ETAPA 5 — Aplicación móvil.** La app Flutter del productor ya cubre la
-sesión por código, el resumen de cuenta, el anuncio de lotes con hasta tres
-fotografías, la lista y el detalle con historial, la cancelación de anuncios,
-los pagos y los precios vigentes. Usa Riverpod, Drift como caché offline y el
-SDK oficial de PocketBase. Las etapas 6 y 7 (pruebas E2E y cierre documental)
-están pendientes. Por instrucción del usuario se avanza entre etapas sin
-esperar autorización intermedia.
+Las siete etapas del plan están cubiertas en el código y la documentación:
+
+- **Backend** (etapas 2-3): reglas de negocio, FEFO, pagos atómicos, datos de
+  prueba y 10 pruebas de reglas.
+- **Panel web** (etapa 4): todas las funcionalidades con suscripciones en
+  tiempo real.
+- **App móvil** (etapa 5): sesión por código, anuncios con fotografías,
+  lotes, cuenta, precios, caché offline con Drift y tiempo real.
+- **Integración** (etapa 6): `backend/tests/e2e.test.js` recorre el flujo
+  completo contra la API y `backend/tests/realtime.test.js` comprueba las
+  suscripciones SSE.
+- **Entrega** (etapa 7): este README, `docs/guia_demostracion.md` y la
+  generación del APK (ver más abajo).
+
+Lo que **no** se ha podido comprobar de forma automática: la ejecución de la
+app en un emulador/teléfono y la compilación del APK (requiere la plataforma
+Android SDK 35, ver «Generar el APK»). Esos pasos están en la lista de
+verificación manual de `docs/guia_demostracion.md`.
 
 ## Estructura
 
@@ -81,12 +92,42 @@ petición procede del panel o de la aplicación móvil. No se afirma por tanto
 que exista aislamiento seguro entre productores. Incorporar autenticación y
 roles exigiría cambiar el alcance acordado.
 
-## Pruebas y avance
+## Pruebas
 
-Cada etapa termina con pruebas y revisión de cambios. El backend se prueba
-con `node --test backend/tests/backend.test.js` (10/10, incluida
-concurrencia). El panel se comprueba con `cmd /c npm run lint` y
-`cmd /c npm run build` desde `web/`. La aplicación móvil se valida con
-`flutter analyze` y `flutter test` desde `mobile/` (13/13). El avance entre
-etapas se realiza sin pausas de autorización, según lo indicado por el
-usuario.
+Con PocketBase en marcha (`backend/scripts/serve.cmd`):
+
+```sh
+node --test backend/tests/*.test.js      # 19 pruebas: reglas, E2E y tiempo real
+cd web && npm run lint && npm run build  # panel
+cd mobile && flutter analyze && flutter test   # app (13 pruebas)
+```
+
+| Conjunto | Pruebas | Qué demuestra |
+| --- | --- | --- |
+| `backend/tests/backend.test.js` | 10 | Reglas del servidor, FEFO, vencidos, concurrencia de despachos y pagos |
+| `backend/tests/e2e.test.js` | 8 | Registro de productor → anuncio con 3 fotos → cancelación → recepción/control/aceptación → FEFO → pagos parciales → rechazo |
+| `backend/tests/realtime.test.js` | 1 | Un cambio llega por SSE a otro cliente (mismo mecanismo que usan web y móvil) |
+| `mobile/test` | 13 | Modelos, caché Drift, sesión, aviso y bloqueo offline |
+
+Evidencia en `backend/tests/evidencia.md`.
+
+## Generar el APK
+
+Requisitos: Flutter 3.47.2 y la plataforma `platforms;android-35` del Android
+SDK (Android Studio → SDK Manager, o `sdkmanager "platforms;android-35"`).
+
+```sh
+cd mobile
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs   # solo si falta app_database.g.dart
+flutter build apk --release --dart-define=PB_URL=http://IP_DEL_SERVIDOR:8090
+```
+
+El APK queda en `mobile/build/app/outputs/flutter-apk/app-release.apk`. Sin
+un `keystore` propio, Flutter firma el release con la clave de depuración:
+sirve para la defensa, no para publicar. El identificador de la aplicación es
+`com.agroacopio.productor`.
+
+## Defensa
+
+Guion y lista de verificación: `docs/guia_demostracion.md`.

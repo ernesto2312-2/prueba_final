@@ -157,7 +157,18 @@ flutter test
 
 Las pruebas cubren el parseo de los campos calculados, el mensaje de código
 inexistente, la caída a caché del repositorio y los flujos de widgets: sesión,
-apertura del panel, aviso offline y bloqueo del anuncio sin conexión.## Limitaciones conocidas
+apertura del panel, aviso offline y bloqueo del anuncio sin conexión.## Generar el APK release
+
+Necesita la plataforma `platforms;android-35` del Android SDK:
+
+```sh
+flutter build apk --release --dart-define=PB_URL=http://IP_DEL_SERVIDOR:8090
+```
+
+Resultado: `build/app/outputs/flutter-apk/app-release.apk`. Sin `keystore`
+propio se firma con la clave de depuración (válido para la defensa).
+
+## Limitaciones conocidas
 
 - El código de productor identifica, pero **no autentica**. Quien conozca la
   URL y un código ajeno puede consultar esos datos; es una limitación
