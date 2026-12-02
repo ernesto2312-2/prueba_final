@@ -1,33 +1,95 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Root de la aplicación del productor.
-///
-/// En esta etapa solo se valida la infraestructura base: tema Material 3
-/// alineado con la identidad visual de AgroAcopio y sin datos simulados.
-/// Las pantallas funcionales se incorporan en la ETAPA 5.
+import '../features/sesion/sesion_controller.dart';
+import '../features/sesion/sesion_screen.dart';
+import '../features/shell/shell_screen.dart';
+
+/// Raíz de la aplicación del productor.
 class AgroAcopioApp extends StatelessWidget {
   const AgroAcopioApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final colores = ColorScheme.fromSeed(seedColor: const Color(0xFF2E7D32));
     return MaterialApp(
       title: 'AgroAcopio',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E7D32)),
-      ),
-      home: Scaffold(
-        appBar: AppBar(title: Text('AgroAcopio')),
-        body: Center(
-          child: Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              'Aplicación del productor: infraestructura base lista. '
-              'Las funcionalidades se incorporan en la ETAPA 5.',
-              textAlign: TextAlign.center,
-            ),
+        colorScheme: colores,
+        scaffoldBackgroundColor: colores.surface,
+        appBarTheme: AppBarTheme(
+          backgroundColor: colores.surface,
+          foregroundColor: colores.onSurface,
+          elevation: 0,
+          scrolledUnderElevation: 1,
+          centerTitle: false,
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: colores.surfaceContainerLowest,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
           ),
+        ),
+        navigationBarTheme: NavigationBarThemeData(
+          backgroundColor: colores.surface,
+          indicatorColor: colores.primaryContainer,
+          elevation: 2,
+        ),
+      ),
+      home: const _RaizSesion(),
+    );
+  }
+}
+
+class _RaizSesion extends ConsumerWidget {
+  const _RaizSesion();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final sesion = ref.watch(sesionProvider);
+
+    if (sesion.isLoading && !sesion.hasValue) {
+      return const _PantallaInicio();
+    }
+
+    final productor = sesion.value?.productor;
+    if (productor == null) {
+      return const SesionScreen();
+    }
+    return const ShellScreen();
+  }
+}
+
+class _PantallaInicio extends StatelessWidget {
+  const _PantallaInicio();
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.agriculture, size: 56, color: tema.colorScheme.primary),
+            const SizedBox(height: 16),
+            Text(
+              'AgroAcopio',
+              style: tema.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: tema.colorScheme.primary,
+              ),
+            ),
+            const SizedBox(height: 24),
+            const SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          ],
         ),
       ),
     );
