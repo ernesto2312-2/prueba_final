@@ -124,6 +124,14 @@ class RepositorioFalso implements AgroRepository {
   Future<void> cerrarSesion() async {}
 
   @override
+  Future<CancelarSuscripcion> suscribirLotes(
+    String productorId,
+    void Function() alCambiar,
+  ) async {
+    return () async {};
+  }
+
+  @override
   String urlFoto(Lote lote, String archivo, {String? thumb}) =>
       'http://servidor/api/files/lotes/${lote.id}/$archivo';
 }
@@ -182,6 +190,14 @@ class RemotoFalso implements AgroRemoteDataSource {
   @override
   Future<void> cancelarLote(String loteId, {String motivo = ''}) async {
     cancelaciones++;
+  }
+
+  @override
+  Future<CancelarSuscripcion> suscribirLotes(
+    String productorId,
+    void Function() alCambiar,
+  ) async {
+    return () async {};
   }
 
   @override

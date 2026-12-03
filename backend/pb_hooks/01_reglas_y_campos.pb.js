@@ -5,7 +5,7 @@
 
 onRecordCreateRequest((e) => {
   const u = require(__hooks + "/lib/agro.js")
-  e.record.set("codigo", u.generarCodigo(e.app, "productores", "codigo", "PROD"))
+  e.record.set("codigo", u.generarCodigo(e.app, "PROD"))
   u.validarTelefono(e.app, e.record)
   e.next()
 }, "productores")
@@ -32,7 +32,7 @@ onRecordCreateRequest((e) => {
   ) {
     u.fail("Un lote nace anunciado: pesos, calidad, precio y motivo se fijan después")
   }
-  e.record.set("codigo", u.generarCodigo(e.app, "lotes", "codigo", "LOTE"))
+  e.record.set("codigo", u.generarCodigo(e.app, "LOTE"))
   e.record.set("estado", "anunciado")
   u.numeroPositivo(e.record.get("cantidad_estimada"), "La cantidad estimada")
   u.fechaNoPasada(e.record.get("fecha_prevista"), "La fecha prevista")

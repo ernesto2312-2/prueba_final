@@ -122,6 +122,14 @@ class AgroRepository {
 
   Future<void> cerrarSesion() => local.limpiarProductorActivo();
 
+  /// Avisa cuando cambia un lote del productor, usando el SSE de PocketBase.
+  Future<CancelarSuscripcion> suscribirLotes(
+    String productorId,
+    void Function() alCambiar,
+  ) {
+    return remoto.suscribirLotes(productorId, alCambiar);
+  }
+
   String urlFoto(Lote lote, String archivo, {String? thumb}) {
     return remoto.urlFoto(lote.id, archivo, thumb: thumb);
   }

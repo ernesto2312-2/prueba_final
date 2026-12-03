@@ -31,11 +31,15 @@ También funciona con `PB_URL=http://host:puerto node --test backend/tests/*.tes
 - Pagos parciales, saldo cero, sobrepago y dos pagos simultáneos que superan
   el saldo: solo uno se acepta.
 - Conservación de despachos y pagos (no se pueden borrar).
+- Generación concurrente de códigos: las suites corren en paralelo y la
+  secuencia de `PROD-` y `LOTE-` no repite valores (tabla
+  `secuencias_codigo` y UPSERT atómico).
 
 Los tests crean sus propios productores, productos y lotes, por lo que no
 dependen del orden de ejecución. Para dejar `pb_data/` en su estado inicial,
-basta con borrar `data.db` y `auxiliary.db` y volver a arrancar: las dos
-migraciones (esquema y datos de prueba) se aplican de nuevo.
+basta con borrar `data.db` y `auxiliary.db` y volver a arrancar: las
+migraciones (esquema, datos de prueba y secuencias de código) se aplican de
+nuevo.
 
 ## Integración (etapa 6)
 

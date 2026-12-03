@@ -5,6 +5,9 @@ import 'package:pocketbase/pocketbase.dart';
 import '../../core/errores.dart';
 import '../../models/domain.dart';
 
+/// Cancela una suscripción de tiempo real.
+typedef CancelarSuscripcion = Future<void> Function();
+
 /// Fuente remota: único punto de acceso a PocketBase en la aplicación.
 class AgroRemoteDataSource {
   AgroRemoteDataSource(this._pb);
@@ -112,6 +115,27 @@ class AgroRemoteDataSource {
       '/api/agro/lotes/${Uri.encodeComponent(loteId)}/cancelar',
       method: 'POST',
       body: {'motivo': motivo, 'origen': 'movil'},
+    );
+  }
+
+  /// Escucha los cambios de los lotes del productor por SSE.
+  ///
+  /// Devuelve la función para cancelar la suscripción. El filtro del servidor
+  /// limita los eventos y se vuelve a comprobar en el cliente por robustez.
+  Future<CancelarSuscripcion> suscribirLotes(
+    String productorId,
+    void Function() alCambiar,
+  ) {
+    return _pb.collection('lotes').subscribe(
+      '*',
+      (evento) {
+        final registro = evento.record;
+        if (registro != null &&
+            registro.get<String>('productor') == productorId) {
+          alCambiar();
+        }
+      },
+      filter: 'productor="${_escapar(productorId)}"',
     );
   }
 

@@ -128,16 +128,19 @@ function saldoProductor(app, productorId) {
   return acreditado(app, productorId) - pagado(app, productorId)
 }
 
-function generarCodigo(app, collectionName, field, prefix) {
-  var resultado = new DynamicModel({ maximo: 0 })
+function generarCodigo(app, prefix) {
+  // UPSERT atómico: SQLite serializa la escritura y cada petición obtiene un
+  // número distinto, incluso si varias altas llegan a la vez.
+  var resultado = new DynamicModel({ ultimo: 0 })
   app.db()
     .newQuery(
-      "SELECT COALESCE(MAX(CAST(SUBSTR(" + field + ", LENGTH({:prefix}) + 2) AS INTEGER)), 0) AS maximo " +
-      "FROM " + collectionName + " WHERE " + field + " LIKE {:pattern}"
+      "INSERT INTO secuencias_codigo (prefijo, ultimo) VALUES ({:prefix}, 1) " +
+      "ON CONFLICT(prefijo) DO UPDATE SET ultimo = ultimo + 1 " +
+      "RETURNING ultimo"
     )
-    .bind({ prefix: prefix, pattern: prefix + "-%" })
+    .bind({ prefix: prefix })
     .one(resultado)
-  return prefix + "-" + pad(parseInt(resultado.maximo || 0, 10) + 1, 5)
+  return prefix + "-" + pad(parseInt(resultado.ultimo || 0, 10), 5)
 }
 
 function validarTelefono(app, record) {

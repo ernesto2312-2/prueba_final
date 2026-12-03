@@ -32,3 +32,5 @@ backend/pb_data/*.db-shm
 backend/pb_data/*.db-wal
 backend/pb_data/types.d.ts
 backend/pb_data/.notify
+# Las fotografías subidas durante las pruebas no se versionan.
+backend/pb_data/storage/

@@ -134,6 +134,15 @@ No existe una cola de escrituras pendientes. Si el productor anuncia o
 cancela sin conexión, la operación no se guarda para después: la interfaz
 bloquea la acción y lo explica.
 
+## Tiempo real
+
+Con sesión activa, la app se suscribe con el SDK oficial a los cambios de
+`lotes` filtrados por el productor. Cuando el panel recibe, controla, acepta,
+rechaza o despacha un lote, la app refresca sus datos y la caché sin que el
+productor tenga que recargar. Si la conexión SSE se interrumpe, las recargas
+manuales y el aviso de conectividad siguen funcionando: el tiempo real mejora
+la experiencia, pero no es necesario para operar.
+
 ## Endpoints utilizados
 
 - `GET /api/collections/productores/records` con filtro por `codigo`.
@@ -144,6 +153,7 @@ bloquea la acción y lo explica.
 - `POST /api/agro/lotes/{id}/cancelar`.
 - `GET /api/collections/eventos_lote/records` filtrado por lote.
 - `GET /api/collections/pagos/records` filtrado por productor.
+- `GET /api/realtime` (SSE) con suscripción a `lotes` filtrada por productor.
 
 Las fotografías se muestran con la URL de archivos del lote y miniaturas
 `thumb`.
@@ -157,7 +167,9 @@ flutter test
 
 Las pruebas cubren el parseo de los campos calculados, el mensaje de código
 inexistente, la caída a caché del repositorio y los flujos de widgets: sesión,
-apertura del panel, aviso offline y bloqueo del anuncio sin conexión.## Generar el APK release
+apertura del panel, aviso offline y bloqueo del anuncio sin conexión.
+
+## Generar el APK release
 
 Necesita la plataforma `platforms;android-35` del Android SDK:
 
