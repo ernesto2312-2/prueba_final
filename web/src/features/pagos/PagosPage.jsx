@@ -43,35 +43,43 @@ export default function PagosPage() {
       <ErrorBanner mensaje={productores.error || pagos.error || accion.error} onClose={accion.limpiar} />
 
       <Card>
-        <Tabla
-          columnas={[
-            { clave: 'codigo', titulo: 'Código', render: (p) => <strong>{p.codigo}</strong> },
-            { clave: 'nombre', titulo: 'Productor' },
-            { clave: 'total_acreditado', titulo: 'Acreditado', render: (p) => dinero(p.total_acreditado) },
-            { clave: 'total_pagado', titulo: 'Pagado', render: (p) => dinero(p.total_pagado) },
-            {
-              clave: 'saldo_pendiente',
-              titulo: 'Saldo',
-              render: (p) => <strong className={Number(p.saldo_pendiente) > 0 ? 'texto-ambar' : ''}>{dinero(p.saldo_pendiente)}</strong>,
-            },
-          ]}
-          filas={productores.items}
-          vacio="No hay productores registrados."
-        />
+        {productores.loading && productores.items.length === 0 ? (
+          <div className="estado">Cargando…</div>
+        ) : (
+          <Tabla
+            columnas={[
+              { clave: 'codigo', titulo: 'Código', render: (p) => <strong>{p.codigo}</strong> },
+              { clave: 'nombre', titulo: 'Productor' },
+              { clave: 'total_acreditado', titulo: 'Acreditado', render: (p) => dinero(p.total_acreditado) },
+              { clave: 'total_pagado', titulo: 'Pagado', render: (p) => dinero(p.total_pagado) },
+              {
+                clave: 'saldo_pendiente',
+                titulo: 'Saldo',
+                render: (p) => <strong className={Number(p.saldo_pendiente) > 0 ? 'texto-ambar' : ''}>{dinero(p.saldo_pendiente)}</strong>,
+              },
+            ]}
+            filas={productores.items}
+            vacio="No hay productores registrados."
+          />
+        )}
       </Card>
 
       <Card>
         <h3>Historial de pagos</h3>
-        <Tabla
-          columnas={[
-            { clave: 'fecha', titulo: 'Fecha', render: (p) => fechaHora(p.fecha) },
-            { clave: 'productor', titulo: 'Productor', render: (p) => nombreProductor(p.productor) },
-            { clave: 'monto', titulo: 'Monto', render: (p) => dinero(p.monto) },
-            { clave: 'referencia', titulo: 'Referencia', render: (p) => p.referencia || '—' },
-          ]}
-          filas={pagos.items}
-          vacio="Todavía no se han registrado pagos."
-        />
+        {pagos.loading && pagos.items.length === 0 ? (
+          <div className="estado">Cargando…</div>
+        ) : (
+          <Tabla
+            columnas={[
+              { clave: 'fecha', titulo: 'Fecha', render: (p) => fechaHora(p.fecha) },
+              { clave: 'productor', titulo: 'Productor', render: (p) => nombreProductor(p.productor) },
+              { clave: 'monto', titulo: 'Monto', render: (p) => dinero(p.monto) },
+              { clave: 'referencia', titulo: 'Referencia', render: (p) => p.referencia || '—' },
+            ]}
+            filas={pagos.items}
+            vacio="Todavía no se han registrado pagos."
+          />
+        )}
       </Card>
 
       {abrir && (

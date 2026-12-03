@@ -21,11 +21,14 @@ export default function PuntosVentaPage() {
   const [seleccionado, setSeleccionado] = useState(null)
   const [formulario, setFormulario] = useState(VACIO)
   const puntos = useCollection(repositorios.puntosVenta, { sort: 'nombre' })
+  const lotes = useCollection(repositorios.lotes, { sort: 'codigo' })
   const despachos = useCollection(repositorios.despachos, {
     filter: seleccionado ? `punto_venta="${seleccionado.id}"` : 'id="__ninguno__"',
     sort: '-fecha',
   })
   const accion = useAction()
+
+  const codigoLote = (id) => lotes.items.find((l) => l.id === id)?.codigo || '—'
 
   async function guardar(e) {
     e.preventDefault()
@@ -52,10 +55,10 @@ export default function PuntosVentaPage() {
         descripcion="Destinos de los despachos y su historial asociado."
         acciones={<button type="button" className="boton" onClick={() => setCreando(true)}>Nuevo punto</button>}
       />
-      <ErrorBanner mensaje={puntos.error || accion.error} onClose={accion.limpiar} />
+      <ErrorBanner mensaje={puntos.error || lotes.error || accion.error} onClose={accion.limpiar} />
 
       <Card>
-        {puntos.loading ? (
+        {puntos.loading && puntos.items.length === 0 ? (
           <div className="estado">Cargando…</div>
         ) : (
           <Tabla
@@ -103,7 +106,7 @@ export default function PuntosVentaPage() {
             columnas={[
               { clave: 'fecha', titulo: 'Fecha', render: (d) => fecha(d.fecha) },
               { clave: 'cantidad', titulo: 'Cantidad', render: (d) => kilos(d.cantidad) },
-              { clave: 'lote', titulo: 'Lote' },
+              { clave: 'lote', titulo: 'Lote', render: (d) => codigoLote(d.lote) },
             ]}
             filas={despachos.items}
             vacio="Este punto de venta no tiene despachos registrados."

@@ -73,7 +73,7 @@ export default function ProductoresPage() {
           <Buscador valor={busqueda} onChange={setBusqueda} placeholder="Buscar por código o nombre" />
           <span className="sutil">{productores.total} productores</span>
         </div>
-        {productores.loading ? (
+        {productores.loading && productores.items.length === 0 ? (
           <div className="estado">Cargando…</div>
         ) : (
           <Tabla

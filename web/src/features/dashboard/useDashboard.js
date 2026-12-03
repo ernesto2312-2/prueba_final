@@ -13,6 +13,7 @@ const VACIO = {
 export function useDashboard() {
   const [datos, setDatos] = useState(VACIO)
   const [loading, setLoading] = useState(true)
+  const [cargado, setCargado] = useState(false)
   const [error, setError] = useState('')
 
   const cargar = useCallback(async () => {
@@ -57,6 +58,7 @@ export function useDashboard() {
       setError(mensajeError(e))
     } finally {
       setLoading(false)
+      setCargado(true)
     }
   }, [])
 
@@ -80,5 +82,5 @@ export function useDashboard() {
     }
   }, [cargar])
 
-  return { datos, loading, error, recargar: cargar }
+  return { datos, loading, cargado, error, recargar: cargar }
 }

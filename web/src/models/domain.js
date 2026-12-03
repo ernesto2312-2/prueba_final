@@ -68,5 +68,6 @@ export function mensajeError(error) {
 }
 
 export function textoEstado(estado) {
-  return String(estado || '').replaceAll('_', ' ')
+  const texto = String(estado || '').replaceAll('_', ' ')
+  return texto ? texto.charAt(0).toUpperCase() + texto.slice(1) : texto
 }

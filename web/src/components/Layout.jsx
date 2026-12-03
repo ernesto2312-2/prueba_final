@@ -11,6 +11,7 @@ import {
   Users,
   Wallet,
 } from 'lucide-react'
+import { useConexion } from '../hooks/useConexion.js'
 
 const ENLACES = [
   { a: '/', texto: 'Resumen', Icono: LayoutDashboard, fin: true },
@@ -25,6 +26,8 @@ const ENLACES = [
 ]
 
 export default function Layout() {
+  const conectado = useConexion()
+
   return (
     <div className="app">
       <aside className="barra">
@@ -57,7 +60,9 @@ export default function Layout() {
             <h1>Panel de administración</h1>
             <p>Datos en vivo desde PocketBase</p>
           </div>
-          <span className="conexion"><i /> Conectado</span>
+          <span className={`conexion${conectado ? '' : ' conexion--offline'}`} title={conectado ? 'El servidor responde' : 'No se puede contactar con PocketBase'}>
+            <i /> {conectado ? 'Conectado' : 'Sin conexión'}
+          </span>
         </header>
         <main className="principal">
           <Outlet />

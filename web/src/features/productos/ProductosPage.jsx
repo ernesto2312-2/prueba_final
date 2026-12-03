@@ -62,7 +62,7 @@ export default function ProductosPage() {
       </div>
 
       <Card>
-        {productos.loading ? (
+        {productos.loading && productos.items.length === 0 ? (
           <div className="estado">Cargando…</div>
         ) : (
           <Tabla

@@ -18,9 +18,11 @@ export default function HistorialesPage() {
   const pagos = useCollection(repositorios.pagos, { sort: '-fecha' })
   const lotes = useCollection(repositorios.lotes, { sort: 'codigo' })
   const productores = useCollection(repositorios.productores, { sort: 'codigo' })
+  const puntos = useCollection(repositorios.puntosVenta, { sort: 'nombre' })
 
-  const codigoLote = (id) => lotes.items.find((l) => l.id === id)?.codigo || id.slice(0, 8)
-  const codigoProductor = (id) => productores.items.find((p) => p.id === id)?.codigo || id.slice(0, 8)
+  const codigoLote = (id) => lotes.items.find((l) => l.id === id)?.codigo || String(id || '').slice(0, 8) || '—'
+  const codigoProductor = (id) => productores.items.find((p) => p.id === id)?.codigo || String(id || '').slice(0, 8) || '—'
+  const nombrePunto = (id) => puntos.items.find((p) => p.id === id)?.nombre || String(id || '').slice(0, 8) || '—'
 
   return (
     <>
@@ -28,7 +30,7 @@ export default function HistorialesPage() {
         titulo="Historiales"
         descripcion="Registros inmutables generados por el servidor."
       />
-      <ErrorBanner mensaje={eventos.error || despachos.error || pagos.error} />
+      <ErrorBanner mensaje={eventos.error || despachos.error || pagos.error || puntos.error} />
 
       <div className="pestanas">
         {PESTANAS.map((p) => (
@@ -45,41 +47,53 @@ export default function HistorialesPage() {
 
       <Card>
         {pestana === 'eventos' && (
-          <Tabla
-            columnas={[
-              { clave: 'fecha', titulo: 'Fecha', render: (e) => fechaHora(e.fecha) },
-              { clave: 'lote', titulo: 'Lote', render: (e) => codigoLote(e.lote) },
-              { clave: 'estado', titulo: 'Estado', render: (e) => <EstadoLote estado={e.estado} /> },
-              { clave: 'detalle', titulo: 'Detalle' },
-              { clave: 'origen', titulo: 'Origen', render: (e) => e.origen || '—' },
-            ]}
-            filas={eventos.items}
-            vacio="No hay eventos registrados."
-          />
+          eventos.loading && eventos.items.length === 0 ? (
+            <div className="estado">Cargando…</div>
+          ) : (
+            <Tabla
+              columnas={[
+                { clave: 'fecha', titulo: 'Fecha', render: (e) => fechaHora(e.fecha) },
+                { clave: 'lote', titulo: 'Lote', render: (e) => codigoLote(e.lote) },
+                { clave: 'estado', titulo: 'Estado', render: (e) => <EstadoLote estado={e.estado} /> },
+                { clave: 'detalle', titulo: 'Detalle' },
+                { clave: 'origen', titulo: 'Origen', render: (e) => e.origen || '—' },
+              ]}
+              filas={eventos.items}
+              vacio="No hay eventos registrados."
+            />
+          )
         )}
         {pestana === 'despachos' && (
-          <Tabla
-            columnas={[
-              { clave: 'fecha', titulo: 'Fecha', render: (d) => fechaHora(d.fecha) },
-              { clave: 'lote', titulo: 'Lote', render: (d) => codigoLote(d.lote) },
-              { clave: 'cantidad', titulo: 'Cantidad', render: (d) => kilos(d.cantidad) },
-              { clave: 'punto_venta', titulo: 'Punto de venta', render: (d) => d.punto_venta.slice(0, 8) },
-            ]}
-            filas={despachos.items}
-            vacio="No hay despachos registrados."
-          />
+          despachos.loading && despachos.items.length === 0 ? (
+            <div className="estado">Cargando…</div>
+          ) : (
+            <Tabla
+              columnas={[
+                { clave: 'fecha', titulo: 'Fecha', render: (d) => fechaHora(d.fecha) },
+                { clave: 'lote', titulo: 'Lote', render: (d) => codigoLote(d.lote) },
+                { clave: 'cantidad', titulo: 'Cantidad', render: (d) => kilos(d.cantidad) },
+                { clave: 'punto_venta', titulo: 'Punto de venta', render: (d) => nombrePunto(d.punto_venta) },
+              ]}
+              filas={despachos.items}
+              vacio="No hay despachos registrados."
+            />
+          )
         )}
         {pestana === 'pagos' && (
-          <Tabla
-            columnas={[
-              { clave: 'fecha', titulo: 'Fecha', render: (p) => fechaHora(p.fecha) },
-              { clave: 'productor', titulo: 'Productor', render: (p) => codigoProductor(p.productor) },
-              { clave: 'monto', titulo: 'Monto', render: (p) => dinero(p.monto) },
-              { clave: 'referencia', titulo: 'Referencia', render: (p) => p.referencia || '—' },
-            ]}
-            filas={pagos.items}
-            vacio="No hay pagos registrados."
-          />
+          pagos.loading && pagos.items.length === 0 ? (
+            <div className="estado">Cargando…</div>
+          ) : (
+            <Tabla
+              columnas={[
+                { clave: 'fecha', titulo: 'Fecha', render: (p) => fechaHora(p.fecha) },
+                { clave: 'productor', titulo: 'Productor', render: (p) => codigoProductor(p.productor) },
+                { clave: 'monto', titulo: 'Monto', render: (p) => dinero(p.monto) },
+                { clave: 'referencia', titulo: 'Referencia', render: (p) => p.referencia || '—' },
+              ]}
+              filas={pagos.items}
+              vacio="No hay pagos registrados."
+            />
+          )
         )}
       </Card>
     </>

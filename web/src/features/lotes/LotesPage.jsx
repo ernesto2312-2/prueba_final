@@ -25,6 +25,13 @@ import {
 
 const ANUNCIO_VACIO = { productor: '', producto: '', cantidad_estimada: '', fecha_prevista: hoyISO() }
 const FORM_ACCION_VACIA = { tipo: '', peso_bruto: '', peso_recipiente: '', calidad: 'A', motivo: '' }
+const TITULOS_ACCION = {
+  recepcion: 'Registrar recepción',
+  control: 'Iniciar control de calidad',
+  aceptar: 'Aceptar lote',
+  rechazar: 'Rechazar lote',
+  cancelar: 'Cancelar anuncio',
+}
 
 export default function LotesPage() {
   const [filtros, setFiltros] = useState({ estado: '', producto: '', productor: '', texto: '' })
@@ -79,7 +86,6 @@ export default function LotesPage() {
   }
 
   async function ejecutarAccion() {
-    if (formAccion.tipo === 'cancelar' && !window.confirm(`¿Cancelar el anuncio ${lote?.codigo}?`)) return
     const id = seleccionadoId
     let promesa
     if (formAccion.tipo === 'recepcion') {
@@ -140,7 +146,7 @@ export default function LotesPage() {
           <span className="sutil">{lotes.total} lotes</span>
         </div>
 
-        {lotes.loading ? (
+        {lotes.loading && lotes.items.length === 0 ? (
           <div className="estado">Cargando…</div>
         ) : (
           <Tabla
@@ -154,7 +160,7 @@ export default function LotesPage() {
               { clave: 'vencimiento', titulo: 'Vencimiento', render: (l) => <EstadoVencimiento lote={l} /> },
               {
                 clave: 'ver',
-                titulo: '',
+                titulo: 'Detalle',
                 render: (l) => <button type="button" className="enlace-interno" onClick={() => setSeleccionadoId(l.id)}>Ver detalle</button>,
               },
             ]}
@@ -256,7 +262,7 @@ export default function LotesPage() {
 
             {formAccion.tipo && (
               <div className="accion-form">
-                <h4>{textoEstado(formAccion.tipo)}</h4>
+                <h4>{TITULOS_ACCION[formAccion.tipo] || textoEstado(formAccion.tipo)}</h4>
                 {formAccion.tipo === 'recepcion' && (
                   <div className="formulario">
                     <Campo etiqueta="Peso bruto (kg)">

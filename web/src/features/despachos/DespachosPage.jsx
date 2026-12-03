@@ -19,7 +19,7 @@ export default function DespachosPage() {
   const disponibles = [...lotes.items]
     .filter((l) => Number(l.existencia) > 0 && !l.vencido)
     .sort((a, b) => String(a.vencimiento || '').localeCompare(String(b.vencimiento || '')))
-  const nombreProducto = (id) => lotes.items.find((l) => l.id === id)?.codigo || '—'
+  const nombreLote = (id) => lotes.items.find((l) => l.id === id)?.codigo || '—'
   const nombrePunto = (id) => puntos.items.find((p) => p.id === id)?.nombre || '—'
 
   async function registrar(e) {
@@ -49,30 +49,38 @@ export default function DespachosPage() {
 
       <Card>
         <h3>Lotes con existencia (ordenados para FEFO)</h3>
-        <Tabla
-          columnas={[
-            { clave: 'codigo', titulo: 'Lote', render: (l) => <strong>{l.codigo}</strong> },
-            { clave: 'vencimiento', titulo: 'Vencimiento', render: (l) => fecha(l.vencimiento) },
-            { clave: 'situacion', titulo: 'Situación', render: (l) => <EstadoVencimiento lote={l} /> },
-            { clave: 'existencia', titulo: 'Disponible', render: (l) => kilos(l.existencia) },
-          ]}
-          filas={disponibles}
-          vacio="No hay lotes disponibles para despachar."
-        />
+        {lotes.loading && lotes.items.length === 0 ? (
+          <div className="estado">Cargando…</div>
+        ) : (
+          <Tabla
+            columnas={[
+              { clave: 'codigo', titulo: 'Lote', render: (l) => <strong>{l.codigo}</strong> },
+              { clave: 'vencimiento', titulo: 'Vencimiento', render: (l) => fecha(l.vencimiento) },
+              { clave: 'situacion', titulo: 'Situación', render: (l) => <EstadoVencimiento lote={l} /> },
+              { clave: 'existencia', titulo: 'Disponible', render: (l) => kilos(l.existencia) },
+            ]}
+            filas={disponibles}
+            vacio="No hay lotes disponibles para despachar."
+          />
+        )}
       </Card>
 
       <Card>
         <h3>Historial de despachos</h3>
-        <Tabla
-          columnas={[
-            { clave: 'fecha', titulo: 'Fecha', render: (d) => fechaHora(d.fecha) },
-            { clave: 'lote', titulo: 'Lote', render: (d) => nombreProducto(d.lote) },
-            { clave: 'punto_venta', titulo: 'Punto de venta', render: (d) => nombrePunto(d.punto_venta) },
-            { clave: 'cantidad', titulo: 'Cantidad', render: (d) => kilos(d.cantidad) },
-          ]}
-          filas={despachos.items}
-          vacio="Todavía no se han registrado despachos."
-        />
+        {despachos.loading && despachos.items.length === 0 ? (
+          <div className="estado">Cargando…</div>
+        ) : (
+          <Tabla
+            columnas={[
+              { clave: 'fecha', titulo: 'Fecha', render: (d) => fechaHora(d.fecha) },
+              { clave: 'lote', titulo: 'Lote', render: (d) => nombreLote(d.lote) },
+              { clave: 'punto_venta', titulo: 'Punto de venta', render: (d) => nombrePunto(d.punto_venta) },
+              { clave: 'cantidad', titulo: 'Cantidad', render: (d) => kilos(d.cantidad) },
+            ]}
+            filas={despachos.items}
+            vacio="Todavía no se han registrado despachos."
+          />
+        )}
       </Card>
 
       {abrir && (
