@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Campo, Card, ErrorBanner, Modal, PageHeader, Tabla } from '../../components/Ui.jsx'
 import { EstadoVencimiento } from '../../components/Estado.jsx'
 import { useCollection } from '../../hooks/useCollection.js'
@@ -10,7 +11,8 @@ const VACIO = { lote: '', punto_venta: '', cantidad: '' }
 
 export default function DespachosPage() {
   const [formulario, setFormulario] = useState(VACIO)
-  const [abrir, setAbrir] = useState(false)
+  const [params] = useSearchParams()
+  const [abrir, setAbrir] = useState(() => params.get('nuevo') === '1')
   const despachos = useCollection(repositorios.despachos, { sort: '-fecha' })
   const lotes = useCollection(repositorios.lotes, { filter: 'estado="aceptado"', sort: 'codigo' })
   const puntos = useCollection(repositorios.puntosVenta, { sort: 'nombre' })

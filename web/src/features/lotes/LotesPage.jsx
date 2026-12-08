@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Buscador,
   Campo,
@@ -35,7 +36,8 @@ const TITULOS_ACCION = {
 
 export default function LotesPage() {
   const [filtros, setFiltros] = useState({ estado: '', producto: '', productor: '', texto: '' })
-  const [creando, setCreando] = useState(false)
+  const [params] = useSearchParams()
+  const [creando, setCreando] = useState(() => params.get('nuevo') === '1')
   const [anuncio, setAnuncio] = useState(ANUNCIO_VACIO)
   const [archivos, setArchivos] = useState([])
   const [seleccionadoId, setSeleccionadoId] = useState(null)
