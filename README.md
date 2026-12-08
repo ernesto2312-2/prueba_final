@@ -73,6 +73,7 @@ No se actualizan dependencias de forma arbitraria durante el desarrollo.
 1. **Backend.** Colocar `pocketbase.exe` 0.41.1 en `backend/` y ejecutar
    `backend/scripts/serve.cmd` (o `serve.sh` en Unix). El servidor queda en
    `http://127.0.0.1:8090`. Ver `backend/README.md`.
+   Superusuario admin@ejemplo.cu        contrasenia 1234567890
 2. **Panel web.** `cd web`, `npm install`, `npm run dev`. Ver `web/README.md`.
 3. **Aplicación móvil.** `cd mobile`, `flutter pub get`, `flutter run`. Por
    defecto apunta al servidor local desde el emulador de Android
