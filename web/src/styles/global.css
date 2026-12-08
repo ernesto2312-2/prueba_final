@@ -212,3 +212,6 @@ textarea { resize: vertical; }
   .buscador { min-width: 0; width: 100%; }
   .filtros select { width: 100%; }
 }
+
+.accesos { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.accesos .boton { text-decoration: none; display: inline-flex; align-items: center; }

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Buscador,
   Campo,
@@ -19,7 +20,8 @@ const FORMULARIO_VACIO = { nombre: '', telefono: '', direccion: '' }
 
 export default function ProductoresPage() {
   const [busqueda, setBusqueda] = useState('')
-  const [creando, setCreando] = useState(false)
+  const [params] = useSearchParams()
+  const [creando, setCreando] = useState(() => params.get('nuevo') === '1')
   const [seleccionado, setSeleccionado] = useState(null)
   const [borrando, setBorrando] = useState(null)
   const [formulario, setFormulario] = useState(FORMULARIO_VACIO)

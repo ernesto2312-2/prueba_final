@@ -20,6 +20,13 @@ export default function DashboardPage() {
       />
       <ErrorBanner mensaje={error} />
 
+      <div className="accesos">
+        <Link to="/lotes?nuevo=1" className="boton">Registrar lote</Link>
+        <Link to="/despachos?nuevo=1" className="boton">Registrar despacho</Link>
+        <Link to="/pagos?nuevo=1" className="boton">Registrar pago</Link>
+        <Link to="/productores?nuevo=1" className="boton boton--secundario">Nuevo productor</Link>
+      </div>
+
       {!cargado ? (
         <Card>
           <Loading />

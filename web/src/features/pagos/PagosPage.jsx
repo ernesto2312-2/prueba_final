@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Campo, Card, ErrorBanner, Modal, PageHeader, Tabla } from '../../components/Ui.jsx'
 import { useCollection } from '../../hooks/useCollection.js'
 import { useAction } from '../../hooks/useAction.js'
@@ -9,7 +10,8 @@ const VACIO = { productor: '', monto: '', referencia: '' }
 
 export default function PagosPage() {
   const [formulario, setFormulario] = useState(VACIO)
-  const [abrir, setAbrir] = useState(false)
+  const [params] = useSearchParams()
+  const [abrir, setAbrir] = useState(() => params.get('nuevo') === '1')
   const productores = useCollection(repositorios.productores, { sort: 'codigo' })
   const pagos = useCollection(repositorios.pagos, { sort: '-fecha' })
   const accion = useAction()
