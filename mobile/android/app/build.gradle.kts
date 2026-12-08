@@ -33,6 +33,14 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    packaging {
+        jniLibs {
+            // Keep native debug symbols unstripped so the build does not require a
+            // full Android NDK install (llvm-strip). Debug builds are not distributed.
+            keepDebugSymbols.add("**/*.so")
+        }
+    }
 }
 
 kotlin {

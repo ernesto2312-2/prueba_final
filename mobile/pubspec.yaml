@@ -44,6 +44,12 @@ dependencies:
   http: 1.6.0
   http_parser: 4.1.2
 
+dependency_overrides:
+  # path_provider_android 2.3.x depends on `jni`, which requires a full Android
+  # NDK + CMake native toolchain just to build. 2.2.23 exposes the same plugin
+  # API without the native build, so the app builds on machines without an NDK.
+  path_provider_android: 2.2.23
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
