@@ -57,8 +57,7 @@ class LoteDetalleScreen extends ConsumerWidget {
               AvisoSinConexion(
                 actualizadoEn: datos.actualizadoEn,
                 mensaje: carga.mensaje,
-                onReintentar: () =>
-                    ref.read(panelProvider.notifier).recargar(),
+                onReintentar: () => ref.read(panelProvider.notifier).recargar(),
               ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -210,7 +209,7 @@ class LoteDetalleScreen extends ConsumerWidget {
                           lote.vencido
                               ? 'Este producto ya está vencido.'
                               : 'Este producto vence en '
-                                  '${diasParaVencer(lote.vencimiento)} días.',
+                                    '${diasParaVencer(lote.vencimiento)} días.',
                           style: TextStyle(
                             color: lote.vencido
                                 ? tema.colorScheme.onErrorContainer
@@ -286,11 +285,7 @@ class LoteDetalleScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _cancelar(
-    BuildContext context,
-    WidgetRef ref,
-    Lote lote,
-  ) async {
+  Future<void> _cancelar(BuildContext context, WidgetRef ref, Lote lote) async {
     final motivo = await showDialog<String>(
       context: context,
       builder: (_) => _DialogoCancelarLote(codigo: lote.codigo),
@@ -307,9 +302,8 @@ class LoteDetalleScreen extends ConsumerWidget {
       );
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(mensajeError(error))),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(mensajeError(error))));
     }
   }
 

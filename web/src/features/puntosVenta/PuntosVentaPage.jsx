@@ -10,6 +10,7 @@ import {
 } from '../../components/Ui.jsx'
 import { useCollection } from '../../hooks/useCollection.js'
 import { useAction } from '../../hooks/useAction.js'
+import { useConexionPanel } from '../../components/ConexionContext.jsx'
 import { repositorios } from '../../repositories/index.js'
 import { fecha, kilos } from '../../models/domain.js'
 
@@ -27,6 +28,7 @@ export default function PuntosVentaPage() {
     sort: '-fecha',
   })
   const accion = useAction()
+  const conectado = useConexionPanel()
 
   const codigoLote = (id) => lotes.items.find((l) => l.id === id)?.codigo || '—'
 
@@ -53,7 +55,7 @@ export default function PuntosVentaPage() {
       <PageHeader
         titulo="Puntos de venta"
         descripcion="Destinos de los despachos y su historial asociado."
-        acciones={<button type="button" className="boton" onClick={() => setCreando(true)}>Nuevo punto</button>}
+        acciones={<button type="button" className="boton" onClick={() => setCreando(true)} disabled={!conectado} title={conectado ? undefined : 'Necesitas conexión con el servidor'}>Nuevo punto</button>}
       />
       <ErrorBanner mensaje={puntos.error || lotes.error || accion.error} onClose={accion.limpiar} />
 
@@ -71,7 +73,7 @@ export default function PuntosVentaPage() {
                 render: (p) => (
                   <div className="acciones">
                     <button type="button" className="enlace-interno" onClick={() => setSeleccionado(p)}>Historial</button>
-                    <button type="button" className="enlace-interno enlace-interno--rojo" onClick={() => setBorrando(p)}>Eliminar</button>
+                    <button type="button" className="enlace-interno enlace-interno--rojo" onClick={() => setBorrando(p)} disabled={!conectado} title={conectado ? undefined : 'Necesitas conexión con el servidor'}>Eliminar</button>
                   </div>
                 ),
               },
@@ -94,7 +96,7 @@ export default function PuntosVentaPage() {
             <ErrorBanner mensaje={accion.error} />
             <div className="acciones">
               <button type="button" className="boton boton--secundario" onClick={() => setCreando(false)}>Cancelar</button>
-              <button type="submit" className="boton" disabled={accion.procesando}>{accion.procesando ? 'Guardando…' : 'Guardar'}</button>
+              <button type="submit" className="boton" disabled={accion.procesando || !conectado}>{accion.procesando ? 'Guardando…' : 'Guardar'}</button>
             </div>
           </form>
         </Modal>
@@ -121,6 +123,7 @@ export default function PuntosVentaPage() {
             onConfirmar={confirmarBorrado}
             onCancelar={() => setBorrando(null)}
             procesando={accion.procesando}
+            bloqueado={!conectado}
           />
           <ErrorBanner mensaje={accion.error} />
         </Modal>

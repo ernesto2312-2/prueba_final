@@ -63,7 +63,13 @@ export function hoyISO() {
 }
 
 export function mensajeError(error) {
+  const estado = error?.status ?? error?.response?.code ?? null
   const mensaje = error?.message || error?.response?.message || String(error)
+  // El SDK usa el estado 0 para fallos de red; no conviene mostrar el texto
+  // genérico en inglés ni confundirlo con un error de reglas del servidor.
+  if (estado === 0 || /failed to fetch|networkerror|load failed/i.test(mensaje)) {
+    return 'No se pudo contactar con el servidor'
+  }
   return mensaje.replace(/\.$/, '')
 }
 

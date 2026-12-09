@@ -32,8 +32,7 @@ class PreciosScreen extends ConsumerWidget {
             AvisoSinConexion(
               actualizadoEn: datos.actualizadoEn,
               mensaje: carga.mensaje,
-              onReintentar: () =>
-                  ref.read(panelProvider.notifier).recargar(),
+              onReintentar: () => ref.read(panelProvider.notifier).recargar(),
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),

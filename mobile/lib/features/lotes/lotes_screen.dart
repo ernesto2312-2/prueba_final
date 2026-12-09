@@ -21,12 +21,12 @@ enum _FiltroLotes {
   final String etiqueta;
 
   bool incluye(Lote lote) => switch (this) {
-        _FiltroLotes.todos => true,
-        _FiltroLotes.enProceso => lote.estado.enProceso,
-        _FiltroLotes.aceptados => lote.estado == EstadoLote.aceptado,
-        _FiltroLotes.rechazados => lote.estado == EstadoLote.rechazado,
-        _FiltroLotes.cancelados => lote.estado == EstadoLote.cancelado,
-      };
+    _FiltroLotes.todos => true,
+    _FiltroLotes.enProceso => lote.estado.enProceso,
+    _FiltroLotes.aceptados => lote.estado == EstadoLote.aceptado,
+    _FiltroLotes.rechazados => lote.estado == EstadoLote.rechazado,
+    _FiltroLotes.cancelados => lote.estado == EstadoLote.cancelado,
+  };
 }
 
 /// Lista de lotes del productor con filtros por estado.
@@ -188,10 +188,7 @@ class _TarjetaLote extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text(
-                        detalle,
-                        style: tema.textTheme.bodySmall,
-                      ),
+                      child: Text(detalle, style: tema.textTheme.bodySmall),
                     ),
                     const Icon(Icons.chevron_right, size: 20),
                   ],

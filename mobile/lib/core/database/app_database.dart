@@ -49,8 +49,7 @@ class LotesCache extends Table {
   RealColumn get pesoRecipiente => real().withDefault(const Constant(0))();
   TextColumn get fechaRecepcion => text().nullable()();
   TextColumn get calidad => text().withDefault(const Constant(''))();
-  RealColumn get precioKgCongelado =>
-      real().withDefault(const Constant(0))();
+  RealColumn get precioKgCongelado => real().withDefault(const Constant(0))();
   TextColumn get motivoRechazo => text().withDefault(const Constant(''))();
   TextColumn get fotos => text().withDefault(const Constant('[]'))();
   RealColumn get pesoNeto => real().withDefault(const Constant(0))();
@@ -112,7 +111,7 @@ class MetadatosCache extends Table {
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-      : super(executor ?? driftDatabase(name: 'agro_acopio'));
+    : super(executor ?? driftDatabase(name: 'agro_acopio'));
 
   @override
   int get schemaVersion => 1;

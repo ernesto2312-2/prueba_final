@@ -50,8 +50,9 @@ final conectividadProvider = StreamProvider<bool>((ref) async* {
     return;
   }
 
-  await for (final resultados
-      in conectividad.onConnectivityChanged.handleError((Object _) {})) {
+  await for (final resultados in conectividad.onConnectivityChanged.handleError(
+    (Object _) {},
+  )) {
     yield !resultados.contains(ConnectivityResult.none);
   }
 });

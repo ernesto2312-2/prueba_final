@@ -127,7 +127,7 @@ export function Modal({ titulo, onCerrar, children, ancho = 'normal' }) {
   )
 }
 
-export function Confirmar({ mensaje, onConfirmar, onCancelar, procesando }) {
+export function Confirmar({ mensaje, onConfirmar, onCancelar, procesando, bloqueado = false }) {
   return (
     <div className="confirmar">
       <p>{mensaje}</p>
@@ -135,10 +135,11 @@ export function Confirmar({ mensaje, onConfirmar, onCancelar, procesando }) {
         <button type="button" className="boton boton--secundario" onClick={onCancelar} disabled={procesando}>
           Volver
         </button>
-        <button type="button" className="boton boton--peligro" onClick={onConfirmar} disabled={procesando}>
+        <button type="button" className="boton boton--peligro" onClick={onConfirmar} disabled={procesando || bloqueado}>
           {procesando ? 'Procesando…' : 'Confirmar'}
         </button>
       </div>
+      {bloqueado && <p className="sutil">Necesitas conexión con el servidor para confirmar.</p>}
     </div>
   )
 }

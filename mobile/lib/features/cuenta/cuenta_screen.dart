@@ -35,8 +35,7 @@ class CuentaScreen extends ConsumerWidget {
             AvisoSinConexion(
               actualizadoEn: datos.actualizadoEn,
               mensaje: carga.mensaje,
-              onReintentar: () =>
-                  ref.read(panelProvider.notifier).recargar(),
+              onReintentar: () => ref.read(panelProvider.notifier).recargar(),
             ),
           Padding(
             padding: const EdgeInsets.all(16),

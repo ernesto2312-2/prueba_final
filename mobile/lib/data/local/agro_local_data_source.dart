@@ -13,9 +13,12 @@ class AgroLocalDataSource {
 
   static const _claveProductorActivo = 'productor_activo';
   static const _claveUltimaSincronizacion = 'ultima_sincronizacion';
+  static const _claveTema = 'tema';
 
   Future<void> guardarProductorActivo(String codigo) async {
-    await _db.into(_db.metadatosCache).insertOnConflictUpdate(
+    await _db
+        .into(_db.metadatosCache)
+        .insertOnConflictUpdate(
           MetadatosCacheCompanion.insert(
             clave: _claveProductorActivo,
             valor: codigo,
@@ -24,17 +27,33 @@ class AgroLocalDataSource {
   }
 
   Future<String?> leerProductorActivo() async {
-    final fila = await (_db.select(_db.metadatosCache)
-          ..where((tabla) => tabla.clave.equals(_claveProductorActivo)))
-        .getSingleOrNull();
+    final fila =
+        await (_db.select(_db.metadatosCache)
+              ..where((tabla) => tabla.clave.equals(_claveProductorActivo)))
+            .getSingleOrNull();
     final valor = fila?.valor.trim();
     return valor == null || valor.isEmpty ? null : valor;
   }
 
   Future<void> limpiarProductorActivo() async {
-    await (_db.delete(_db.metadatosCache)
-          ..where((tabla) => tabla.clave.equals(_claveProductorActivo)))
-        .go();
+    await (_db.delete(
+      _db.metadatosCache,
+    )..where((tabla) => tabla.clave.equals(_claveProductorActivo))).go();
+  }
+
+  Future<String?> leerTema() async {
+    final fila = await (_db.select(
+      _db.metadatosCache,
+    )..where((tabla) => tabla.clave.equals(_claveTema))).getSingleOrNull();
+    return fila?.valor;
+  }
+
+  Future<void> guardarTema(String valor) async {
+    await _db
+        .into(_db.metadatosCache)
+        .insertOnConflictUpdate(
+          MetadatosCacheCompanion.insert(clave: _claveTema, valor: valor),
+        );
   }
 
   Future<void> guardarTodo({
@@ -48,9 +67,9 @@ class AgroLocalDataSource {
       // La app mantiene una sola sesión de productor; al sincronizar se
       // reemplaza la caché anterior para no mezclar datos de códigos distintos.
       await _db.delete(_db.productoresCache).go();
-      await _db.into(_db.productoresCache).insertOnConflictUpdate(
-            _companionProductor(productor),
-          );
+      await _db
+          .into(_db.productoresCache)
+          .insertOnConflictUpdate(_companionProductor(productor));
 
       await _db.delete(_db.productosCache).go();
       if (productos.isNotEmpty) {
@@ -93,7 +112,9 @@ class AgroLocalDataSource {
         });
       }
 
-      await _db.into(_db.metadatosCache).insertOnConflictUpdate(
+      await _db
+          .into(_db.metadatosCache)
+          .insertOnConflictUpdate(
             MetadatosCacheCompanion.insert(
               clave: _claveUltimaSincronizacion,
               valor: DateTime.now().toUtc().toIso8601String(),
@@ -103,45 +124,49 @@ class AgroLocalDataSource {
   }
 
   Future<DatosProductor?> leerPorCodigo(String codigo) async {
-    final productor = await (_db.select(_db.productoresCache)
-          ..where((tabla) => tabla.codigo.equals(codigo)))
-        .getSingleOrNull();
+    final productor = await (_db.select(
+      _db.productoresCache,
+    )..where((tabla) => tabla.codigo.equals(codigo))).getSingleOrNull();
     if (productor == null) return null;
     return _leerConProductor(productor);
   }
 
   Future<DatosProductor?> leerPorId(String id) async {
-    final productor = await (_db.select(_db.productoresCache)
-          ..where((tabla) => tabla.id.equals(id)))
-        .getSingleOrNull();
+    final productor = await (_db.select(
+      _db.productoresCache,
+    )..where((tabla) => tabla.id.equals(id))).getSingleOrNull();
     if (productor == null) return null;
     return _leerConProductor(productor);
   }
 
   Future<DatosProductor?> _leerConProductor(ProductorFila productor) async {
-    final productos = await (_db.select(_db.productosCache)
-          ..orderBy([(tabla) => OrderingTerm.asc(tabla.nombre)]))
-        .get();
-    final lotes = await (_db.select(_db.lotesCache)
-          ..where((tabla) => tabla.productorId.equals(productor.id))
-          ..orderBy([(tabla) => OrderingTerm.desc(tabla.creadoEn)]))
-        .get();
-    final pagos = await (_db.select(_db.pagosCache)
-          ..where((tabla) => tabla.productorId.equals(productor.id))
-          ..orderBy([(tabla) => OrderingTerm.desc(tabla.fecha)]))
-        .get();
-    final eventos = await (_db.select(_db.eventosCache)
-          ..orderBy([(tabla) => OrderingTerm.asc(tabla.fecha)]))
-        .get();
+    final productos = await (_db.select(
+      _db.productosCache,
+    )..orderBy([(tabla) => OrderingTerm.asc(tabla.nombre)])).get();
+    final lotes =
+        await (_db.select(_db.lotesCache)
+              ..where((tabla) => tabla.productorId.equals(productor.id))
+              ..orderBy([(tabla) => OrderingTerm.desc(tabla.creadoEn)]))
+            .get();
+    final pagos =
+        await (_db.select(_db.pagosCache)
+              ..where((tabla) => tabla.productorId.equals(productor.id))
+              ..orderBy([(tabla) => OrderingTerm.desc(tabla.fecha)]))
+            .get();
+    final eventos = await (_db.select(
+      _db.eventosCache,
+    )..orderBy([(tabla) => OrderingTerm.asc(tabla.fecha)])).get();
 
     final eventosPorLote = <String, List<EventoLote>>{};
     for (final fila in eventos) {
       eventosPorLote.putIfAbsent(fila.loteId, () => []).add(_evento(fila));
     }
 
-    final meta = await (_db.select(_db.metadatosCache)
-          ..where((tabla) => tabla.clave.equals(_claveUltimaSincronizacion)))
-        .getSingleOrNull();
+    final meta =
+        await (_db.select(
+              _db.metadatosCache,
+            )..where((tabla) => tabla.clave.equals(_claveUltimaSincronizacion)))
+            .getSingleOrNull();
 
     return DatosProductor(
       productor: _productor(productor),

@@ -6,6 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2e7d32" />
     <title>AgroAcopio · Panel web</title>
+    <script>
+      // Aplica el tema guardado antes de pintar para evitar el destello claro.
+      (function () {
+        try {
+          var guardado = localStorage.getItem('agroacopio-tema');
+          var oscuro = guardado
+            ? guardado === 'oscuro'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (oscuro) {
+            document.documentElement.dataset.theme = 'oscuro';
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0f1712');
+          }
+        } catch (e) {
+          // Sin localStorage se mantiene el tema claro.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

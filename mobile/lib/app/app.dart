@@ -1,47 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/tema.dart';
 import '../features/sesion/sesion_controller.dart';
 import '../features/sesion/sesion_screen.dart';
 import '../features/shell/shell_screen.dart';
 
 /// Raíz de la aplicación del productor.
-class AgroAcopioApp extends StatelessWidget {
+class AgroAcopioApp extends ConsumerWidget {
   const AgroAcopioApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final colores = ColorScheme.fromSeed(seedColor: const Color(0xFF2E7D32));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final modo = ref.watch(temaProvider).value ?? ModoTema.sistema;
     return MaterialApp(
       title: 'AgroAcopio',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: colores,
-        scaffoldBackgroundColor: colores.surface,
-        appBarTheme: AppBarTheme(
-          backgroundColor: colores.surface,
-          foregroundColor: colores.onSurface,
-          elevation: 0,
-          scrolledUnderElevation: 1,
-          centerTitle: false,
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: colores.surfaceContainerLowest,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-        navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: colores.surface,
-          indicatorColor: colores.primaryContainer,
-          elevation: 2,
-        ),
-      ),
+      theme: _construirTema(Brightness.light),
+      darkTheme: _construirTema(Brightness.dark),
+      themeMode: modo.modo,
       home: const _RaizSesion(),
     );
   }
+}
+
+/// Tema Material 3 con la identidad verde del centro de acopio.
+///
+/// La misma semilla genera una paleta legible sobre fondo claro y oscuro.
+ThemeData _construirTema(Brightness brillo) {
+  final colores = ColorScheme.fromSeed(
+    seedColor: const Color(0xFF2E7D32),
+    brightness: brillo,
+  );
+  return ThemeData(
+    useMaterial3: true,
+    brightness: brillo,
+    colorScheme: colores,
+    scaffoldBackgroundColor: colores.surface,
+    appBarTheme: AppBarTheme(
+      backgroundColor: colores.surface,
+      foregroundColor: colores.onSurface,
+      elevation: 0,
+      scrolledUnderElevation: 1,
+      centerTitle: false,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: colores.surfaceContainerLowest,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: colores.surface,
+      indicatorColor: colores.primaryContainer,
+      elevation: 2,
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: colores.inverseSurface,
+      contentTextStyle: TextStyle(color: colores.onInverseSurface),
+    ),
+  );
 }
 
 class _RaizSesion extends ConsumerWidget {

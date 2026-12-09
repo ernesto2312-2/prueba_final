@@ -29,7 +29,8 @@
 | 11 | Pagos parciales y un pago mayor al saldo | Saldo y sobrepago |
 | 12 | Rechazar un lote (motivo obligatorio) y cancelar otro anuncio desde la app | Rechazo sin pago; cancelación solo en `anunciado` |
 | 13 | App en modo avión: aviso de datos desactualizados, botones deshabilitados; reconectar | Consulta offline con Drift |
-| 14 | Mencionar la limitación de seguridad (README) | Honestidad sobre el alcance |
+| 14 | Cambiar a modo oscuro en el panel y en la app; recargar y reabrir | Tema persistente en ambos clientes |
+| 15 | Mencionar la limitación de seguridad (README) | Honestidad sobre el alcance |
 
 Datos útiles de la base de prueba: PROD-00001 (Ana) y PROD-00002 (Beto) con
 saldo pendiente; PROD-00005 (Elena) con saldo cero; un productor sin lotes;
@@ -38,11 +39,16 @@ vencido.
 
 ## Verificación manual pendiente (no automatizable aquí)
 
-- [ ] `flutter analyze` y `flutter test` sin errores en el equipo de entrega.
-- [ ] `flutter build apk --release` genera el APK (requiere Android SDK 35).
+- [ ] `flutter analyze --no-pub` y `flutter test --no-pub` sin errores en el
+      equipo de entrega.
+- [ ] `flutter build apk --debug` genera el APK (no se usa la variante release).
 - [ ] La app corre en el teléfono por el hotspot de Windows y llega al servidor.
 - [ ] Panel web: revisar a mano el diseño adaptable en móvil/tablet.
 - [ ] Cambio de productor en la app no muestra datos del anterior.
+- [ ] Tema claro/oscuro en el panel y en la app, recordado tras recargar o
+      reabrir.
+- [ ] Sin conexión: aviso visible y acciones de escritura deshabilitadas en
+      ambos clientes.
 
 ## Comprobaciones del repositorio antes de entregar
 

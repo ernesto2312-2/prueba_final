@@ -10,6 +10,7 @@ import {
   Tabla,
 } from '../../components/Ui.jsx'
 import { EstadoLote, EstadoVencimiento } from '../../components/Estado.jsx'
+import { useConexionPanel } from '../../components/ConexionContext.jsx'
 import { useCollection } from '../../hooks/useCollection.js'
 import { useAction } from '../../hooks/useAction.js'
 import { repositorios } from '../../repositories/index.js'
@@ -43,6 +44,7 @@ export default function LotesPage() {
   const [seleccionadoId, setSeleccionadoId] = useState(null)
   const [formAccion, setFormAccion] = useState(FORM_ACCION_VACIA)
   const accion = useAction()
+  const conectado = useConexionPanel()
 
   const filtroLotes = useMemo(() => {
     const partes = []
@@ -122,7 +124,7 @@ export default function LotesPage() {
       <PageHeader
         titulo="Lotes"
         descripcion="Anuncios, recepción, control y valoración. El servidor valida cada transición."
-        acciones={<button type="button" className="boton" onClick={() => setCreando(true)}>Registrar lote</button>}
+        acciones={<button type="button" className="boton" onClick={() => setCreando(true)} disabled={!conectado} title={conectado ? undefined : 'Necesitas conexión con el servidor'}>Registrar lote</button>}
       />
       <ErrorBanner mensaje={lotes.error || accion.error} onClose={accion.limpiar} />
 
@@ -199,7 +201,7 @@ export default function LotesPage() {
             <ErrorBanner mensaje={accion.error} />
             <div className="acciones">
               <button type="button" className="boton boton--secundario" onClick={() => setCreando(false)}>Cancelar</button>
-              <button type="submit" className="boton" disabled={accion.procesando}>{accion.procesando ? 'Guardando…' : 'Registrar anuncio'}</button>
+              <button type="submit" className="boton" disabled={accion.procesando || !conectado}>{accion.procesando ? 'Guardando…' : 'Registrar anuncio'}</button>
             </div>
           </form>
         </Modal>
@@ -246,19 +248,20 @@ export default function LotesPage() {
               <div className="acciones">
                 {lote.estado === 'anunciado' && (
                   <>
-                    <button type="button" className="boton" onClick={() => abrirAccion('recepcion')}>Registrar recepción</button>
-                    <button type="button" className="boton boton--secundario" onClick={() => abrirAccion('cancelar')}>Cancelar anuncio</button>
+                    <button type="button" className="boton" onClick={() => abrirAccion('recepcion')} disabled={!conectado}>Registrar recepción</button>
+                    <button type="button" className="boton boton--secundario" onClick={() => abrirAccion('cancelar')} disabled={!conectado}>Cancelar anuncio</button>
                   </>
                 )}
                 {lote.estado === 'recibido' && (
-                  <button type="button" className="boton" onClick={() => abrirAccion('control')}>Iniciar control</button>
+                  <button type="button" className="boton" onClick={() => abrirAccion('control')} disabled={!conectado}>Iniciar control</button>
                 )}
                 {lote.estado === 'en_control' && (
                   <>
-                    <button type="button" className="boton" onClick={() => abrirAccion('aceptar')}>Aceptar</button>
-                    <button type="button" className="boton boton--peligro" onClick={() => abrirAccion('rechazar')}>Rechazar</button>
+                    <button type="button" className="boton" onClick={() => abrirAccion('aceptar')} disabled={!conectado}>Aceptar</button>
+                    <button type="button" className="boton boton--peligro" onClick={() => abrirAccion('rechazar')} disabled={!conectado}>Rechazar</button>
                   </>
                 )}
+                {!conectado && <span className="sutil">Sin conexión: las transiciones están deshabilitadas.</span>}
               </div>
             )}
 
@@ -291,7 +294,7 @@ export default function LotesPage() {
                 <ErrorBanner mensaje={accion.error} />
                 <div className="acciones">
                   <button type="button" className="boton boton--secundario" onClick={() => { setFormAccion(FORM_ACCION_VACIA); accion.limpiar() }}>Volver</button>
-                  <button type="button" className="boton" onClick={ejecutarAccion} disabled={accion.procesando}>{accion.procesando ? 'Procesando…' : 'Confirmar'}</button>
+                  <button type="button" className="boton" onClick={ejecutarAccion} disabled={accion.procesando || !conectado}>{accion.procesando ? 'Procesando…' : 'Confirmar'}</button>
                 </div>
               </div>
             )}

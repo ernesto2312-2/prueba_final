@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { Campo, Card, ErrorBanner, Modal, PageHeader, Tabla } from '../../components/Ui.jsx'
 import { useCollection } from '../../hooks/useCollection.js'
 import { useAction } from '../../hooks/useAction.js'
+import { useConexionPanel } from '../../components/ConexionContext.jsx'
 import { repositorios } from '../../repositories/index.js'
 import { dinero, fechaHora } from '../../models/domain.js'
 
@@ -15,6 +16,7 @@ export default function PagosPage() {
   const productores = useCollection(repositorios.productores, { sort: 'codigo' })
   const pagos = useCollection(repositorios.pagos, { sort: '-fecha' })
   const accion = useAction()
+  const conectado = useConexionPanel()
 
   const nombreProductor = (id) => productores.items.find((p) => p.id === id)?.codigo || '—'
   const seleccionado = productores.items.find((p) => p.id === formulario.productor)
@@ -40,7 +42,7 @@ export default function PagosPage() {
       <PageHeader
         titulo="Cuentas y pagos"
         descripcion="Acreditaciones, pagos parciales y saldos calculados por el servidor."
-        acciones={<button type="button" className="boton" onClick={() => setAbrir(true)}>Registrar pago</button>}
+        acciones={<button type="button" className="boton" onClick={() => setAbrir(true)} disabled={!conectado} title={conectado ? undefined : 'Necesitas conexión con el servidor'}>Registrar pago</button>}
       />
       <ErrorBanner mensaje={productores.error || pagos.error || accion.error} onClose={accion.limpiar} />
 
@@ -105,9 +107,12 @@ export default function PagosPage() {
               <input value={formulario.referencia} onChange={(e) => setFormulario({ ...formulario, referencia: e.target.value })} />
             </Campo>
             <ErrorBanner mensaje={accion.error} />
+            {!conectado && (
+              <p className="sutil">Necesitas conexión con el servidor para registrar el pago.</p>
+            )}
             <div className="acciones">
               <button type="button" className="boton boton--secundario" onClick={() => setAbrir(false)}>Cancelar</button>
-              <button type="submit" className="boton" disabled={accion.procesando}>{accion.procesando ? 'Procesando…' : 'Registrar'}</button>
+              <button type="submit" className="boton" disabled={accion.procesando || !conectado}>{accion.procesando ? 'Procesando…' : 'Registrar'}</button>
             </div>
           </form>
         </Modal>

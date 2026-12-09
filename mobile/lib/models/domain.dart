@@ -271,8 +271,7 @@ class DatosProductor {
 
   List<EventoLote> eventosDe(String loteId) => eventos[loteId] ?? const [];
 
-  int get lotesEnProceso =>
-      lotes.where((lote) => lote.estado.enProceso).length;
+  int get lotesEnProceso => lotes.where((lote) => lote.estado.enProceso).length;
 
   int get lotesAceptados =>
       lotes.where((lote) => lote.estado == EstadoLote.aceptado).length;
@@ -281,8 +280,8 @@ class DatosProductor {
       lotes.where((lote) => lote.estado == EstadoLote.rechazado).length;
 
   double get existenciaTotal => lotes.fold(0, (total, lote) {
-        return total + (lote.estado == EstadoLote.aceptado ? lote.existencia : 0);
-      });
+    return total + (lote.estado == EstadoLote.aceptado ? lote.existencia : 0);
+  });
 }
 
 /// Resultado de una carga: indica si se pudo hablar con el servidor.

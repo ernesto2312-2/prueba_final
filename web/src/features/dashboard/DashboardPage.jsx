@@ -1,11 +1,30 @@
 import { Link } from 'react-router-dom'
 import { Card, ErrorBanner, Loading, PageHeader, Tabla } from '../../components/Ui.jsx'
 import { EstadoLote, EstadoVencimiento } from '../../components/Estado.jsx'
+import { useConexionPanel } from '../../components/ConexionContext.jsx'
 import { diasParaVencer, dinero, fecha, kilos, num } from '../../models/domain.js'
 import { useDashboard } from './useDashboard.js'
 
 export default function DashboardPage() {
   const { datos, loading, cargado, error, recargar } = useDashboard()
+  const conectado = useConexionPanel()
+
+  const accion = (to, texto, secundario = false) => {
+    const clase = `boton${secundario ? ' boton--secundario' : ''}`
+    if (!conectado) {
+      return (
+        <span
+          key={to}
+          className={`${clase} boton--deshabilitado`}
+          aria-disabled="true"
+          title="Necesitas conexión con el servidor"
+        >
+          {texto}
+        </span>
+      )
+    }
+    return <Link key={to} to={to} className={clase}>{texto}</Link>
+  }
 
   return (
     <>
@@ -21,10 +40,10 @@ export default function DashboardPage() {
       <ErrorBanner mensaje={error} />
 
       <div className="accesos">
-        <Link to="/lotes?nuevo=1" className="boton">Registrar lote</Link>
-        <Link to="/despachos?nuevo=1" className="boton">Registrar despacho</Link>
-        <Link to="/pagos?nuevo=1" className="boton">Registrar pago</Link>
-        <Link to="/productores?nuevo=1" className="boton boton--secundario">Nuevo productor</Link>
+        {accion('/lotes?nuevo=1', 'Registrar lote')}
+        {accion('/despachos?nuevo=1', 'Registrar despacho')}
+        {accion('/pagos?nuevo=1', 'Registrar pago')}
+        {accion('/productores?nuevo=1', 'Nuevo productor', true)}
       </div>
 
       {!cargado ? (

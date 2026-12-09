@@ -50,12 +50,16 @@ scripts\run_hotspot.cmd
 
 `run_hotspot.cmd` usa la IP del hotspot (`192.168.137.1`) cuando está activo y,
 si no, la IPv4 del adaptador Wi-Fi; comprueba que PocketBase responde y lanza
-`flutter run` con el `--dart-define` correcto. Para generar un APK que apunte
-siempre al hotspot:
+`flutter run` con el `--dart-define` correcto. Para compilar e instalar una APK
+de depuración que apunte siempre al hotspot:
 
 ```sh
-flutter build apk --release --dart-define=PB_URL=http://192.168.137.1:8090
+flutter build apk --debug --dart-define=PB_URL=http://192.168.137.1:8090
+adb install -r build/app/outputs/flutter-apk/app-debug.apk
 ```
+
+La APK de release no forma parte del flujo probado: exigiría un `keystore`
+propio y no aporta nada a la entrega.
 
 El manifiesto principal declara `INTERNET` y `usesCleartextTraffic="true"`
 para permitir HTTP sin TLS contra el servidor local de desarrollo. En una
@@ -131,6 +135,15 @@ siendo la autoridad de estados, pesos, precios, vencimientos y saldos.
 - **Precios:** precio por kilogramo, vida útil y existencia total por
   producto.
 
+## Tema claro y oscuro
+
+La app usa Material 3 con una paleta generada a partir del verde del centro de
+acopio. Por defecto sigue el tema del sistema, pero el menú de la barra
+superior (y el de la pantalla de identificación) permite elegir **Según el
+sistema**, **Claro** u **Oscuro**. La preferencia se guarda en la tabla
+`metadatos_cache` de Drift con la clave `tema`, así que se conserva entre
+reinicios sin añadir dependencias.
+
 ## Funcionamiento offline
 
 Drift guarda el último dato conocido de:
@@ -142,10 +155,13 @@ Drift guarda el último dato conocido de:
 - pagos.
 
 Al abrir la app o actualizar, el repositorio consulta primero el servidor y
-renueva la caché. Si la red o el servidor fallan, se muestra la caché con un
-aviso visible de **“Mostrando datos guardados”**, la fecha de la última
-sincronización y el error. En ese estado se deshabilitan las acciones que
-escriben en el servidor: anunciar, cancelar y reintentar escrituras.
+renueva la caché. Las lecturas remotas tienen un tiempo de espera de 6 s. Si
+la red o el servidor fallan, se muestra la caché con un aviso visible de
+**“Mostrando datos guardados”**, la fecha de la última sincronización y el
+error. En ese estado se deshabilitan las acciones que escriben en el servidor:
+anunciar (incluido el botón flotante de la lista de lotes), cancelar y
+reintentar escrituras. El aviso recuerda que las acciones de escritura están
+bloqueadas.
 
 No existe una cola de escrituras pendientes. Si el productor anuncia o
 cancela sin conexión, la operación no se guarda para después: la interfaz
@@ -184,18 +200,18 @@ flutter test
 
 Las pruebas cubren el parseo de los campos calculados, el mensaje de código
 inexistente, la caída a caché del repositorio y los flujos de widgets: sesión,
-apertura del panel, aviso offline y bloqueo del anuncio sin conexión.
+apertura del panel, aviso offline, bloqueo del anuncio sin conexión y cambio
+de tema con persistencia. Son 14 pruebas.
 
-## Generar el APK release
-
-Necesita la plataforma `platforms;android-35` del Android SDK:
+## Instalar en el teléfono
 
 ```sh
-flutter build apk --release --dart-define=PB_URL=http://IP_DEL_SERVIDOR:8090
+flutter build apk --debug --dart-define=PB_URL=http://192.168.137.1:8090
+adb install -r build/app/outputs/flutter-apk/app-debug.apk
 ```
 
-Resultado: `build/app/outputs/flutter-apk/app-release.apk`. Sin `keystore`
-propio se firma con la clave de depuración (válido para la defensa).
+Resultado: `build/app/outputs/flutter-apk/app-debug.apk`. Es la variante usada
+para probar en el teléfono físico y en la defensa.
 
 ## Limitaciones conocidas
 
@@ -204,6 +220,6 @@ propio se firma con la clave de depuración (válido para la defensa).
   aceptada del enunciado.
 - No hay aislamiento por roles ni distinción fiable entre panel y app.
 - Sin cola de escrituras offline.
-- El APK de desarrollo usa HTTP en claro contra el servidor local.
+- La APK de desarrollo usa HTTP en claro contra el servidor local.
 - `PLAN_DESARROLLO.md` se cita en la documentación, pero no está incluido en
   el repositorio.

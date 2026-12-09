@@ -4,13 +4,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:agro_acopio/app/app.dart';
 import 'package:agro_acopio/core/proveedores.dart';
+import 'package:agro_acopio/core/tema.dart';
 import 'package:agro_acopio/models/domain.dart';
 
 import 'soporte/fakes.dart';
 
-Widget _app(RepositorioFalso repositorio) {
+Widget _app(RepositorioFalso repositorio, {LocalFalso? local}) {
   return ProviderScope(
-    overrides: [repositorioProvider.overrideWithValue(repositorio)],
+    overrides: [
+      repositorioProvider.overrideWithValue(repositorio),
+      fuenteLocalProvider.overrideWithValue(local ?? LocalFalso()),
+    ],
     child: const AgroAcopioApp(),
   );
 }
@@ -39,10 +43,7 @@ void main() {
     await tester.pumpWidget(_app(repositorio));
     await tester.pumpAndSettle();
 
-    await tester.enterText(
-      find.byType(TextFormField).first,
-      'PROD-00001',
-    );
+    await tester.enterText(find.byType(TextFormField).first, 'PROD-00001');
     await tester.tap(find.widgetWithText(FilledButton, 'Ingresar'));
     await tester.pumpAndSettle();
 
@@ -78,14 +79,10 @@ void main() {
     tester,
   ) async {
     final repositorio = RepositorioFalso(
-      alRecuperar: () async => CargaDatos(
-        datos: datosEjemplo(),
-        desdeCache: true,
-      ),
-      alCargar: (productor) async => CargaDatos(
-        datos: datosEjemplo(),
-        desdeCache: true,
-      ),
+      alRecuperar: () async =>
+          CargaDatos(datos: datosEjemplo(), desdeCache: true),
+      alCargar: (productor) async =>
+          CargaDatos(datos: datosEjemplo(), desdeCache: true),
     );
 
     await tester.pumpWidget(_app(repositorio));
@@ -93,16 +90,41 @@ void main() {
 
     await tester.tap(find.text('Lotes').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Anunciar lote'));
+
+    final botonAnunciar = tester.widget<FloatingActionButton>(
+      find.byType(FloatingActionButton),
+    );
+    expect(botonAnunciar.onPressed, isNull);
+    expect(find.text('Producto'), findsNothing);
+  });
+
+  testWidgets('el selector de tema cambia a oscuro y guarda la preferencia', (
+    tester,
+  ) async {
+    final local = LocalFalso();
+    final repositorio = RepositorioFalso(
+      alIdentificar: (codigo) async => productorEjemplo(codigo: codigo),
+      alCargar: (productor) async =>
+          CargaDatos(datos: datosEjemplo(), desdeCache: false),
+    );
+
+    await tester.pumpWidget(_app(repositorio, local: local));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text(
-        'Necesitas conexión con el servidor para anunciar un lote.',
-      ),
-      findsOneWidget,
+    await tester.enterText(find.byType(TextFormField).first, 'PROD-00001');
+    await tester.tap(find.widgetWithText(FilledButton, 'Ingresar'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Tema de la aplicación'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(CheckedPopupMenuItem<ModoTema>, 'Oscuro'),
     );
-    expect(find.text('Producto'), findsNothing);
+    await tester.pumpAndSettle();
+
+    expect(local.tema, 'oscuro');
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.themeMode, ThemeMode.dark);
   });
 
   test('el estado del lote se interpreta desde el servidor', () {

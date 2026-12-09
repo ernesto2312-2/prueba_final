@@ -20,7 +20,8 @@ String mensajeError(Object error) {
     final mensaje = error.response['message']?.toString().trim() ?? '';
     final detalles = _detalles(error.response['data']);
     if (detalles.isNotEmpty) return detalles;
-    if (mensaje.isNotEmpty && mensaje != 'Failed to load the requested resource.') {
+    if (mensaje.isNotEmpty &&
+        mensaje != 'Failed to load the requested resource.') {
       return _limpiar(mensaje);
     }
     if (error.statusCode == 404) {

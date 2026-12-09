@@ -4,7 +4,11 @@ import '../models/domain.dart';
 
 /// Etiqueta de color según el estado del lote.
 class EstadoLoteChip extends StatelessWidget {
-  const EstadoLoteChip({super.key, required this.estado, this.compacto = false});
+  const EstadoLoteChip({
+    super.key,
+    required this.estado,
+    this.compacto = false,
+  });
 
   final EstadoLote estado;
   final bool compacto;
@@ -14,29 +18,26 @@ class EstadoLoteChip extends StatelessWidget {
     final colores = Theme.of(context).colorScheme;
     final (fondo, texto) = switch (estado) {
       EstadoLote.anunciado => (
-          colores.primaryContainer,
-          colores.onPrimaryContainer,
-        ),
+        colores.primaryContainer,
+        colores.onPrimaryContainer,
+      ),
       EstadoLote.recibido => (
-          colores.secondaryContainer,
-          colores.onSecondaryContainer,
-        ),
+        colores.secondaryContainer,
+        colores.onSecondaryContainer,
+      ),
       EstadoLote.enControl => (
-          colores.tertiaryContainer,
-          colores.onTertiaryContainer,
-        ),
-      EstadoLote.aceptado => (
-          const Color(0xFFD7F0DD),
-          const Color(0xFF1B5E20),
-        ),
+        colores.tertiaryContainer,
+        colores.onTertiaryContainer,
+      ),
+      EstadoLote.aceptado => (const Color(0xFFD7F0DD), const Color(0xFF1B5E20)),
       EstadoLote.rechazado => (
-          colores.errorContainer,
-          colores.onErrorContainer,
-        ),
+        colores.errorContainer,
+        colores.onErrorContainer,
+      ),
       EstadoLote.cancelado => (
-          colores.surfaceContainerHighest,
-          colores.onSurfaceVariant,
-        ),
+        colores.surfaceContainerHighest,
+        colores.onSurfaceVariant,
+      ),
     };
 
     return Container(

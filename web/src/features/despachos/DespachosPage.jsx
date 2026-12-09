@@ -4,6 +4,7 @@ import { Campo, Card, ErrorBanner, Modal, PageHeader, Tabla } from '../../compon
 import { EstadoVencimiento } from '../../components/Estado.jsx'
 import { useCollection } from '../../hooks/useCollection.js'
 import { useAction } from '../../hooks/useAction.js'
+import { useConexionPanel } from '../../components/ConexionContext.jsx'
 import { repositorios } from '../../repositories/index.js'
 import { fecha, fechaHora, kilos } from '../../models/domain.js'
 
@@ -17,6 +18,7 @@ export default function DespachosPage() {
   const lotes = useCollection(repositorios.lotes, { filter: 'estado="aceptado"', sort: 'codigo' })
   const puntos = useCollection(repositorios.puntosVenta, { sort: 'nombre' })
   const accion = useAction()
+  const conectado = useConexionPanel()
 
   const disponibles = [...lotes.items]
     .filter((l) => Number(l.existencia) > 0 && !l.vencido)
@@ -45,7 +47,7 @@ export default function DespachosPage() {
       <PageHeader
         titulo="Despachos"
         descripcion="El servidor aplica FEFO e impide despachar más de la existencia disponible."
-        acciones={<button type="button" className="boton" onClick={() => setAbrir(true)}>Registrar despacho</button>}
+        acciones={<button type="button" className="boton" onClick={() => setAbrir(true)} disabled={!conectado} title={conectado ? undefined : 'Necesitas conexión con el servidor'}>Registrar despacho</button>}
       />
       <ErrorBanner mensaje={despachos.error || lotes.error || accion.error} onClose={accion.limpiar} />
 
@@ -104,9 +106,12 @@ export default function DespachosPage() {
               <input required type="number" min="0.01" step="0.01" value={formulario.cantidad} onChange={(e) => setFormulario({ ...formulario, cantidad: e.target.value })} />
             </Campo>
             <ErrorBanner mensaje={accion.error} />
+            {!conectado && (
+              <p className="sutil">Necesitas conexión con el servidor para registrar el despacho.</p>
+            )}
             <div className="acciones">
               <button type="button" className="boton boton--secundario" onClick={() => setAbrir(false)}>Cancelar</button>
-              <button type="submit" className="boton" disabled={accion.procesando}>{accion.procesando ? 'Procesando…' : 'Registrar'}</button>
+              <button type="submit" className="boton" disabled={accion.procesando || !conectado}>{accion.procesando ? 'Procesando…' : 'Registrar'}</button>
             </div>
           </form>
         </Modal>

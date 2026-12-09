@@ -10,6 +10,7 @@ import {
 } from '../../components/Ui.jsx'
 import { useCollection } from '../../hooks/useCollection.js'
 import { useAction } from '../../hooks/useAction.js'
+import { useConexionPanel } from '../../components/ConexionContext.jsx'
 import { repositorios } from '../../repositories/index.js'
 import { FACTORES, dinero, kilos } from '../../models/domain.js'
 
@@ -21,6 +22,7 @@ export default function ProductosPage() {
   const [formulario, setFormulario] = useState(VACIO)
   const productos = useCollection(repositorios.productos, { sort: 'nombre' })
   const accion = useAction()
+  const conectado = useConexionPanel()
 
   async function guardar(e) {
     e.preventDefault()
@@ -51,7 +53,7 @@ export default function ProductosPage() {
       <PageHeader
         titulo="Productos"
         descripcion="Precio vigente, vida útil y factores de calidad aplicados por el servidor."
-        acciones={<button type="button" className="boton" onClick={() => setCreando(true)}>Nuevo producto</button>}
+        acciones={<button type="button" className="boton" onClick={() => setCreando(true)} disabled={!conectado} title={conectado ? undefined : 'Necesitas conexión con el servidor'}>Nuevo producto</button>}
       />
       <ErrorBanner mensaje={productos.error || accion.error} onClose={accion.limpiar} />
 
@@ -75,7 +77,7 @@ export default function ProductosPage() {
                 clave: 'acciones',
                 titulo: 'Acciones',
                 render: (p) => (
-                  <button type="button" className="enlace-interno enlace-interno--rojo" onClick={() => setBorrando(p)}>Eliminar</button>
+                  <button type="button" className="enlace-interno enlace-interno--rojo" onClick={() => setBorrando(p)} disabled={!conectado} title={conectado ? undefined : 'Necesitas conexión con el servidor'}>Eliminar</button>
                 ),
               },
             ]}
@@ -100,7 +102,7 @@ export default function ProductosPage() {
             <ErrorBanner mensaje={accion.error} />
             <div className="acciones">
               <button type="button" className="boton boton--secundario" onClick={() => setCreando(false)}>Cancelar</button>
-              <button type="submit" className="boton" disabled={accion.procesando}>{accion.procesando ? 'Guardando…' : 'Guardar'}</button>
+              <button type="submit" className="boton" disabled={accion.procesando || !conectado}>{accion.procesando ? 'Guardando…' : 'Guardar'}</button>
             </div>
           </form>
         </Modal>
@@ -113,6 +115,7 @@ export default function ProductosPage() {
             onConfirmar={confirmarBorrado}
             onCancelar={() => setBorrando(null)}
             procesando={accion.procesando}
+            bloqueado={!conectado}
           />
           <ErrorBanner mensaje={accion.error} />
         </Modal>

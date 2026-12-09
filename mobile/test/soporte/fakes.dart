@@ -4,35 +4,35 @@ import 'package:agro_acopio/data/repositories/agro_repository.dart';
 import 'package:agro_acopio/models/domain.dart';
 
 Productor productorEjemplo({String codigo = 'PROD-00001'}) => Productor(
-      id: 'productor-1',
-      codigo: codigo,
-      nombre: 'Ana Rodríguez',
-      telefono: '8888-0001',
-      direccion: 'Comunidad El Roble',
-      totalAcreditado: 1200,
-      totalPagado: 500,
-      saldoPendiente: 700,
-      actualizadoEn: DateTime(2026, 12, 1, 8, 30),
-    );
+  id: 'productor-1',
+  codigo: codigo,
+  nombre: 'Ana Rodríguez',
+  telefono: '8888-0001',
+  direccion: 'Comunidad El Roble',
+  totalAcreditado: 1200,
+  totalPagado: 500,
+  saldoPendiente: 700,
+  actualizadoEn: DateTime(2026, 12, 1, 8, 30),
+);
 
 Producto productoEjemplo() => const Producto(
-      id: 'producto-1',
-      nombre: 'Maíz',
-      precioActual: 18,
-      vidaUtilDias: 30,
-      existenciaTotal: 250,
-    );
+  id: 'producto-1',
+  nombre: 'Maíz',
+  precioActual: 18,
+  vidaUtilDias: 30,
+  existenciaTotal: 250,
+);
 
 Lote loteEjemplo({EstadoLote estado = EstadoLote.anunciado}) => Lote(
-      id: 'lote-1',
-      codigo: 'LOT-00001',
-      productorId: 'productor-1',
-      productoId: 'producto-1',
-      estado: estado,
-      cantidadEstimada: 100,
-      fechaPrevista: '2026-12-10',
-      creadoEn: DateTime(2026, 12, 1, 8),
-    );
+  id: 'lote-1',
+  codigo: 'LOT-00001',
+  productorId: 'productor-1',
+  productoId: 'producto-1',
+  estado: estado,
+  cantidadEstimada: 100,
+  fechaPrevista: '2026-12-10',
+  creadoEn: DateTime(2026, 12, 1, 8),
+);
 
 DatosProductor datosEjemplo({EstadoLote estado = EstadoLote.anunciado}) {
   final lote = loteEjemplo(estado: estado);
@@ -172,8 +172,7 @@ class RemotoFalso implements AgroRemoteDataSource {
   @override
   Future<Map<String, List<EventoLote>>> listarEventosDeLotes(
     Iterable<String> loteIds,
-  ) async =>
-      {for (final id in loteIds) id: <EventoLote>[]};
+  ) async => {for (final id in loteIds) id: <EventoLote>[]};
 
   @override
   Future<Lote> crearAnuncio({
@@ -212,6 +211,15 @@ class LocalFalso implements AgroLocalDataSource {
   String? codigoActivo;
   DatosProductor? cache;
   bool guardado = false;
+  String? tema;
+
+  @override
+  Future<String?> leerTema() async => tema;
+
+  @override
+  Future<void> guardarTema(String valor) async {
+    tema = valor;
+  }
 
   @override
   Future<void> guardarProductorActivo(String codigo) async {

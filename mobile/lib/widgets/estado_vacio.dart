@@ -41,10 +41,7 @@ class EstadoVacio extends StatelessWidget {
                 ),
               ),
             ],
-            if (accion != null) ...[
-              const SizedBox(height: 16),
-              accion!,
-            ],
+            if (accion != null) ...[const SizedBox(height: 16), accion!],
           ],
         ),
       ),

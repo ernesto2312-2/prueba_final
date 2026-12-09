@@ -102,7 +102,9 @@ class PanelController extends AsyncNotifier<CargaDatos?> {
       throw StateError('No hay una sesión activa');
     }
 
-    await ref.read(repositorioProvider).anunciar(
+    await ref
+        .read(repositorioProvider)
+        .anunciar(
           productor: productor,
           producto: producto,
           cantidadEstimada: cantidadEstimada,
@@ -122,8 +124,9 @@ class PanelController extends AsyncNotifier<CargaDatos?> {
   }
 }
 
-final panelProvider =
-    AsyncNotifierProvider<PanelController, CargaDatos?>(PanelController.new);
+final panelProvider = AsyncNotifierProvider<PanelController, CargaDatos?>(
+  PanelController.new,
+);
 
 /// Acciones de escritura bloqueadas cuando no hay datos frescos del servidor.
 final sinConexionProvider = Provider<bool>((ref) {

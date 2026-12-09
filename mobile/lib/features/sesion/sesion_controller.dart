@@ -70,5 +70,6 @@ class SesionController extends AsyncNotifier<SesionEstado> {
   }
 }
 
-final sesionProvider =
-    AsyncNotifierProvider<SesionController, SesionEstado>(SesionController.new);
+final sesionProvider = AsyncNotifierProvider<SesionController, SesionEstado>(
+  SesionController.new,
+);

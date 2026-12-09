@@ -37,8 +37,11 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
 
   static DateTime _manana() {
     final ahora = DateTime.now();
-    return DateTime(ahora.year, ahora.month, ahora.day)
-        .add(const Duration(days: 1));
+    return DateTime(
+      ahora.year,
+      ahora.month,
+      ahora.day,
+    ).add(const Duration(days: 1));
   }
 
   @override
@@ -79,7 +82,11 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('No se pudieron cargar las fotos: ${mensajeError(error)}')),
+        SnackBar(
+          content: Text(
+            'No se pudieron cargar las fotos: ${mensajeError(error)}',
+          ),
+        ),
       );
     }
   }
@@ -108,7 +115,9 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
     });
 
     try {
-      await ref.read(panelProvider.notifier).anunciar(
+      await ref
+          .read(panelProvider.notifier)
+          .anunciar(
             producto: producto,
             cantidadEstimada: cantidad,
             fechaPrevista: _fechaIso(_fechaPrevista),
@@ -142,9 +151,7 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
     final tema = Theme.of(context);
 
     if (carga == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     final datos = carga.datos;
@@ -161,7 +168,8 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
               if (sinConexion)
                 AvisoSinConexion(
                   actualizadoEn: datos.actualizadoEn,
-                  mensaje: 'Las acciones que envían datos al servidor están '
+                  mensaje:
+                      'Las acciones que envían datos al servidor están '
                       'deshabilitadas sin conexión.',
                   onReintentar: () =>
                       ref.read(panelProvider.notifier).recargar(),
@@ -172,7 +180,8 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
                   child: EstadoVacio(
                     icono: Icons.sell_outlined,
                     titulo: 'No hay productos disponibles',
-                    mensaje: 'El servidor no devolvió productos activos. '
+                    mensaje:
+                        'El servidor no devolvió productos activos. '
                         'Intenta actualizar.',
                     accion: FilledButton.icon(
                       onPressed: () =>
@@ -294,8 +303,11 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
                                 errorBuilder: (_, _, _) => Container(
                                   width: 96,
                                   height: 96,
-                                  color: tema.colorScheme.surfaceContainerHighest,
-                                  child: const Icon(Icons.broken_image_outlined),
+                                  color:
+                                      tema.colorScheme.surfaceContainerHighest,
+                                  child: const Icon(
+                                    Icons.broken_image_outlined,
+                                  ),
                                 ),
                               ),
                             ),
@@ -310,8 +322,8 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
                                   onTap: _enviando
                                       ? null
                                       : () => setState(
-                                            () => _fotos.removeAt(indice),
-                                          ),
+                                          () => _fotos.removeAt(indice),
+                                        ),
                                   child: const Padding(
                                     padding: EdgeInsets.all(4),
                                     child: Icon(
@@ -331,8 +343,9 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                   child: OutlinedButton.icon(
-                    onPressed:
-                        _enviando || _fotos.length >= 3 ? null : _agregarFotos,
+                    onPressed: _enviando || _fotos.length >= 3
+                        ? null
+                        : _agregarFotos,
                     icon: const Icon(Icons.add_a_photo_outlined),
                     label: const Text('Agregar fotos'),
                   ),
@@ -370,8 +383,7 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
                   child: FilledButton.icon(
-                    onPressed:
-                        _enviando || sinConexion ? null : _enviar,
+                    onPressed: _enviando || sinConexion ? null : _enviar,
                     icon: _enviando
                         ? const SizedBox(
                             width: 18,
@@ -379,9 +391,7 @@ class _AnunciarLoteScreenState extends ConsumerState<AnunciarLoteScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.send_outlined),
-                    label: Text(
-                      _enviando ? 'Enviando…' : 'Anunciar lote',
-                    ),
+                    label: Text(_enviando ? 'Enviando…' : 'Anunciar lote'),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),

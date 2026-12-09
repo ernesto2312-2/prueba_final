@@ -57,6 +57,15 @@ class AvisoSinConexion extends StatelessWidget {
                       ),
                     ),
                   ],
+                  const SizedBox(height: 2),
+                  Text(
+                    'Las acciones que envían datos al servidor están '
+                    'deshabilitadas.',
+                    style: TextStyle(
+                      color: colores.onTertiaryContainer,
+                      fontSize: 12,
+                    ),
+                  ),
                 ],
               ),
             ),

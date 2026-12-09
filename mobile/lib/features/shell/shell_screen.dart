@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/errores.dart';
 import '../../core/proveedores.dart';
+import '../../widgets/boton_tema.dart';
 import '../cuenta/cuenta_screen.dart';
 import '../inicio/inicio_screen.dart';
 import '../lotes/anunciar_lote_screen.dart';
@@ -61,9 +62,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
     final sesion = ref.watch(sesionProvider).value;
 
     if (panel.isLoading && !panel.hasValue) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     if (panel.hasError && !panel.hasValue) {
@@ -77,10 +76,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
               children: [
                 const Icon(Icons.cloud_off, size: 48),
                 const SizedBox(height: 12),
-                Text(
-                  mensajeError(panel.error!),
-                  textAlign: TextAlign.center,
-                ),
+                Text(mensajeError(panel.error!), textAlign: TextAlign.center),
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   onPressed: () => ref.read(panelProvider.notifier).recargar(),
@@ -110,6 +106,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
       appBar: AppBar(
         title: Text(_titulos[_indice]),
         actions: [
+          const BotonTema(),
           IconButton(
             tooltip: 'Actualizar',
             onPressed: panel.isLoading
@@ -169,23 +166,18 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
       ),
       floatingActionButton: _indice == 1
           ? FloatingActionButton.extended(
-              onPressed: () {
-                if (sinConexion) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Necesitas conexión con el servidor para anunciar un lote.',
-                      ),
-                    ),
-                  );
-                  return;
-                }
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const AnunciarLoteScreen(),
-                  ),
-                );
-              },
+              onPressed: sinConexion
+                  ? null
+                  : () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const AnunciarLoteScreen(),
+                        ),
+                      );
+                    },
+              tooltip: sinConexion
+                  ? 'Necesitas conexión con el servidor'
+                  : 'Anunciar una entrega',
               icon: const Icon(Icons.add_a_photo_outlined),
               label: const Text('Anunciar lote'),
             )
