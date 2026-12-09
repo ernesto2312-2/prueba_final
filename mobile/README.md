@@ -221,5 +221,3 @@ para probar en el teléfono físico y en la defensa.
 - No hay aislamiento por roles ni distinción fiable entre panel y app.
 - Sin cola de escrituras offline.
 - La APK de desarrollo usa HTTP en claro contra el servidor local.
-- `PLAN_DESARROLLO.md` se cita en la documentación, pero no está incluido en
-  el repositorio.

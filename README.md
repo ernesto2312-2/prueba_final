@@ -8,7 +8,8 @@ Plataforma para un centro de acopio agropecuario. Tres piezas comparten un
 - `mobile/`: aplicación Flutter/Android para los productores.
 
 No hay autenticación: el código de productor identifica, pero no es una
-credencial. Ver «Limitación de seguridad» al final.
+credencial. Ver «Limitación de seguridad» al final. El plan técnico está en
+`PLAN_DESARROLLO.md`; el enunciado original del profesor no se incluye.
 
 ## Estado actual
 
