@@ -40,6 +40,23 @@ Android:
 flutter run --dart-define=PB_URL=http://192.168.1.10:8090
 ```
 
+Para un teléfono físico, la forma más estable es el hotspot de Windows: la PC
+queda en la IP fija `192.168.137.1` y PocketBase escucha en `0.0.0.0:8090`.
+
+```bat
+# Conectar el teléfono a la red del hotspot de Windows y luego:
+scripts\run_hotspot.cmd
+```
+
+`run_hotspot.cmd` usa la IP del hotspot (`192.168.137.1`) cuando está activo y,
+si no, la IPv4 del adaptador Wi-Fi; comprueba que PocketBase responde y lanza
+`flutter run` con el `--dart-define` correcto. Para generar un APK que apunte
+siempre al hotspot:
+
+```sh
+flutter build apk --release --dart-define=PB_URL=http://192.168.137.1:8090
+```
+
 El manifiesto principal declara `INTERNET` y `usesCleartextTraffic="true"`
 para permitir HTTP sin TLS contra el servidor local de desarrollo. En una
 instalación real con HTTPS conviene retirar el tráfico en claro.

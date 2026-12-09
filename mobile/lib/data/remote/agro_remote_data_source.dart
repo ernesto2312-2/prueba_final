@@ -14,11 +14,18 @@ class AgroRemoteDataSource {
 
   final PocketBase _pb;
 
+  /// Tiempo máximo para las consultas de lectura.
+  ///
+  /// Si el servidor no responde (por ejemplo, sin conexión), el repositorio
+  /// cae a la caché de Drift sin esperar el tiempo de expiración del sistema.
+  static const _tiempoLimiteLectura = Duration(seconds: 6);
+
   Future<Productor> buscarProductor(String codigo) async {
     try {
       final registro = await _pb
           .collection('productores')
-          .getFirstListItem('codigo="${_escapar(codigo)}"');
+          .getFirstListItem('codigo="${_escapar(codigo)}"')
+          .timeout(_tiempoLimiteLectura);
       return Productor.fromJson(registro.toJson());
     } on ClientException catch (error) {
       if (error.statusCode == 404) throw const ProductorNoEncontrado();
@@ -27,44 +34,54 @@ class AgroRemoteDataSource {
   }
 
   Future<Productor> obtenerProductor(String id) async {
-    final registro = await _pb.collection('productores').getOne(id);
+    final registro = await _pb
+        .collection('productores')
+        .getOne(id)
+        .timeout(_tiempoLimiteLectura);
     return Productor.fromJson(registro.toJson());
   }
 
   Future<List<Producto>> listarProductos() async {
     final registros = await _pb
         .collection('productos')
-        .getFullList(sort: 'nombre');
+        .getFullList(sort: 'nombre')
+        .timeout(_tiempoLimiteLectura);
     return registros
         .map((registro) => Producto.fromJson(registro.toJson()))
         .toList(growable: false);
   }
 
   Future<List<Lote>> listarLotes(String productorId) async {
-    final registros = await _pb.collection('lotes').getFullList(
+    final registros = await _pb
+        .collection('lotes')
+        .getFullList(
           filter: 'productor="${_escapar(productorId)}"',
           sort: '-created',
-        );
+        )
+        .timeout(_tiempoLimiteLectura);
     return registros
         .map((registro) => Lote.fromJson(registro.toJson()))
         .toList(growable: false);
   }
 
   Future<List<Pago>> listarPagos(String productorId) async {
-    final registros = await _pb.collection('pagos').getFullList(
+    final registros = await _pb
+        .collection('pagos')
+        .getFullList(
           filter: 'productor="${_escapar(productorId)}"',
           sort: '-fecha',
-        );
+        )
+        .timeout(_tiempoLimiteLectura);
     return registros
         .map((registro) => Pago.fromJson(registro.toJson()))
         .toList(growable: false);
   }
 
   Future<List<EventoLote>> listarEventos(String loteId) async {
-    final registros = await _pb.collection('eventos_lote').getFullList(
-          filter: 'lote="${_escapar(loteId)}"',
-          sort: 'fecha',
-        );
+    final registros = await _pb
+        .collection('eventos_lote')
+        .getFullList(filter: 'lote="${_escapar(loteId)}"', sort: 'fecha')
+        .timeout(_tiempoLimiteLectura);
     return registros
         .map((registro) => EventoLote.fromJson(registro.toJson()))
         .toList(growable: false);
@@ -98,15 +115,17 @@ class AgroRemoteDataSource {
       );
     }
 
-    final registro = await _pb.collection('lotes').create(
-      body: {
-        'productor': productorId,
-        'producto': productoId,
-        'cantidad_estimada': cantidadEstimada,
-        'fecha_prevista': fechaPrevista,
-      },
-      files: archivos,
-    );
+    final registro = await _pb
+        .collection('lotes')
+        .create(
+          body: {
+            'productor': productorId,
+            'producto': productoId,
+            'cantidad_estimada': cantidadEstimada,
+            'fecha_prevista': fechaPrevista,
+          },
+          files: archivos,
+        );
     return Lote.fromJson(registro.toJson());
   }
 
@@ -126,17 +145,13 @@ class AgroRemoteDataSource {
     String productorId,
     void Function() alCambiar,
   ) {
-    return _pb.collection('lotes').subscribe(
-      '*',
-      (evento) {
-        final registro = evento.record;
-        if (registro != null &&
-            registro.get<String>('productor') == productorId) {
-          alCambiar();
-        }
-      },
-      filter: 'productor="${_escapar(productorId)}"',
-    );
+    return _pb.collection('lotes').subscribe('*', (evento) {
+      final registro = evento.record;
+      if (registro != null &&
+          registro.get<String>('productor') == productorId) {
+        alCambiar();
+      }
+    }, filter: 'productor="${_escapar(productorId)}"');
   }
 
   String urlFoto(String loteId, String archivo, {String? thumb}) {

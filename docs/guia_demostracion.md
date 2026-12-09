@@ -3,10 +3,13 @@
 ## Preparación (antes de la defensa)
 
 1. Backend: `backend\scripts\serve.cmd` → `http://127.0.0.1:8090/_/`
-   (la base `backend/pb_data/` ya trae los datos de prueba).
+   (la base `backend/pb_data/` ya trae los datos de prueba). Escucha en
+   `0.0.0.0:8090` para que el teléfono pueda conectarse.
 2. Panel: `cd web && npm run dev` → abrir la URL que muestra Vite.
-3. App: emulador Android con `flutter run`, o el APK instalado en un teléfono
-   con `PB_URL=http://IP_DEL_EQUIPO:8090` (menos recomendable: misma red Wi-Fi).
+3. App en el teléfono: activar el **hotspot de Windows** en la PC, conectar el
+   teléfono a esa red y ejecutar `mobile\scripts\run_hotspot.cmd`. Con el
+   hotspot la PC queda en `192.168.137.1`, una IP fija que no cambia al mover
+   el equipo entre redes.
 4. Tener abiertos dos navegadores (o dos ventanas) para mostrar el tiempo real.
 
 ## Guion sugerido (≈10 min)
@@ -37,7 +40,7 @@ vencido.
 
 - [ ] `flutter analyze` y `flutter test` sin errores en el equipo de entrega.
 - [ ] `flutter build apk --release` genera el APK (requiere Android SDK 35).
-- [ ] La app corre en emulador/teléfono y llega al servidor.
+- [ ] La app corre en el teléfono por el hotspot de Windows y llega al servidor.
 - [ ] Panel web: revisar a mano el diseño adaptable en móvil/tablet.
 - [ ] Cambio de productor en la app no muestra datos del anterior.
 

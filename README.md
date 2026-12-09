@@ -71,15 +71,31 @@ No se actualizan dependencias de forma arbitraria durante el desarrollo.
 ## Puesta en marcha (base)
 
 1. **Backend.** Colocar `pocketbase.exe` 0.41.1 en `backend/` y ejecutar
-   `backend/scripts/serve.cmd` (o `serve.sh` en Unix). El servidor queda en
-   `http://127.0.0.1:8090`. Ver `backend/README.md`.
+   `backend/scripts/serve.cmd` (o `serve.sh` en Unix). El servidor escucha en
+   `0.0.0.0:8090`, accesible desde la red local. Ver `backend/README.md`.
    Superusuario admin@ejemplo.cu        contrasenia 1234567890
 2. **Panel web.** `cd web`, `npm install`, `npm run dev`. Ver `web/README.md`.
 3. **Aplicación móvil.** `cd mobile`, `flutter pub get`, `flutter run`. Por
    defecto apunta al servidor local desde el emulador de Android
-   (`http://10.0.2.2:8090`). Para un teléfono físico:
-   `flutter run --dart-define=PB_URL=http://IP_DEL_EQUIPO:8090`. Ver
-   `mobile/README.md`.
+   (`http://10.0.2.2:8090`).
+
+   Para un teléfono físico sin depender de la red Wi-Fi, usar el hotspot de
+   Windows: activarlo en *Configuración → Red e Internet → Hotspot móvil*,
+   conectar el teléfono a esa red y ejecutar desde `mobile/`:
+
+   ```bat
+   scripts\run_hotspot.cmd
+   ```
+
+   Ese script detecta la IP de la PC y compila la app contra ella. Con el
+   hotspot de Windows la IP suele ser fija (`192.168.137.1`), así que también
+   se puede compilar una sola vez:
+
+   ```sh
+   flutter build apk --release --dart-define=PB_URL=http://192.168.137.1:8090
+   ```
+
+   Ver `mobile/README.md`.
 
 El orden de arranque es backend → panel web → aplicación móvil.
 

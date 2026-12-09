@@ -9,7 +9,7 @@ Servidor central de AgroAcopio. Versión fijada: **PocketBase 0.41.1**.
 | `pb_hooks/` | Hooks y rutas: reglas, códigos, eventos, cálculos, transiciones, despachos y pagos. |
 | `pb_hooks/lib/agro.js` | Funciones compartidas; se cargan con `require` dentro de cada handler. |
 | `pb_migrations/` | Migraciones reproducibles de colecciones, índices y datos de prueba. |
-| `pb_data/` | SQLite de PocketBase. Se versiona con los datos de prueba iniciales. |
+| `pb_data/` | SQLite de PocketBase. Se versiona `data.db` con los datos de prueba; `auxiliary.db` (solo logs) se regenera al arrancar. |
 | `tests/` | Pruebas automatizadas de reglas, FEFO, pagos y concurrencia. |
 | `scripts/` | Puesta en marcha y pruebas. |
 
@@ -23,8 +23,10 @@ Servidor central de AgroAcopio. Versión fijada: **PocketBase 0.41.1**.
    - Windows: `backend\scripts\serve.cmd`
    - Unix: `sh backend/scripts/serve.sh`
 
-El servidor escucha en `http://127.0.0.1:8090`. El panel de administración
-está en `http://127.0.0.1:8090/_/`. Esa cuenta es solo administrativa del
+El servidor escucha en `0.0.0.0:8090` (`http://127.0.0.1:8090` desde la misma
+PC), de modo que el teléfono puede conectarse por la red local o por el
+hotspot de Windows. El panel de administración está en
+`http://127.0.0.1:8090/_/`. Esa cuenta es solo administrativa del
 servidor y **no** es un sistema de autenticación de la aplicación
 AgroAcopio, que no tiene usuarios ni inicio de sesión.
 

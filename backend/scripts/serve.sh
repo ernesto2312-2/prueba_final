@@ -11,7 +11,7 @@ if [ ! -x "$PB_EXE" ]; then
 fi
 
 exec "$PB_EXE" serve \
-  --http=127.0.0.1:8090 \
+  --http=0.0.0.0:8090 \
   --dir="$ROOT/pb_data" \
   --hooksDir="$ROOT/pb_hooks" \
   --migrationsDir="$ROOT/pb_migrations"
