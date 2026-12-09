@@ -95,6 +95,9 @@ void main() {
       find.byType(FloatingActionButton),
     );
     expect(botonAnunciar.onPressed, isNull);
+    // Deshabilitado no debe conservar el verde del estado activo.
+    expect(botonAnunciar.backgroundColor, isNotNull);
+    expect(botonAnunciar.elevation, 0);
     expect(find.text('Producto'), findsNothing);
   });
 

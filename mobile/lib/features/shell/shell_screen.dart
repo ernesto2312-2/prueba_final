@@ -101,6 +101,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
     }
 
     final sinConexion = ref.watch(sinConexionProvider);
+    final colores = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -175,6 +176,15 @@ class _ShellScreenState extends ConsumerState<ShellScreen> {
                         ),
                       );
                     },
+              // Material 3 no atenúa solo el FAB: con onPressed nulo seguiría
+              // verde y parecería activo. Usamos los colores de deshabilitado.
+              backgroundColor: sinConexion
+                  ? colores.onSurface.withValues(alpha: 0.12)
+                  : null,
+              foregroundColor: sinConexion
+                  ? colores.onSurface.withValues(alpha: 0.38)
+                  : null,
+              elevation: sinConexion ? 0 : null,
               tooltip: sinConexion
                   ? 'Necesitas conexión con el servidor'
                   : 'Anunciar una entrega',
